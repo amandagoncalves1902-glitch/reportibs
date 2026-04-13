@@ -7,959 +7,1028 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
   <style>
     :root {
-      --brand-dark:   #0a1628;
-      --brand-blue:   #1a3a6e;
-      --brand-mid:    #2557a7;
-      --brand-accent: #3b82f6;
-      --brand-light:  #e8f0fc;
-      --paid-color:   #94a3b8;
-      --organic-color:#3b82f6;
-      --feb-color:    #64748b;
-      --mar-color:    #2557a7;
-      --positive:     #16a34a;
-      --negative:     #dc2626;
-      --neutral:      #d97706;
-      --white:        #ffffff;
-      --gray-50:      #f8fafc;
-      --gray-100:     #f1f5f9;
-      --gray-200:     #e2e8f0;
-      --gray-400:     #94a3b8;
-      --gray-600:     #475569;
-      --gray-800:     #1e293b;
-      --radius:       12px;
-      --shadow:       0 4px 24px rgba(10,22,40,0.10);
-      --shadow-sm:    0 2px 8px rgba(10,22,40,0.07);
+      --brand-dark:    #0a1628;
+      --brand-blue:    #1a3a6e;
+      --brand-mid:     #2557a7;
+      --brand-accent:  #3b82f6;
+      --brand-light:   #e8f0fc;
+      --organic-color: #3b82f6;
+      --paid-color:    #cbd5e1;
+      --feb-color:     #64748b;
+      --mar-color:     #2557a7;
+      --positive:      #16a34a;
+      --negative:      #dc2626;
+      --neutral:       #d97706;
+      --white:         #ffffff;
+      --gray-50:       #f8fafc;
+      --gray-100:      #f1f5f9;
+      --gray-200:      #e2e8f0;
+      --gray-400:      #94a3b8;
+      --gray-600:      #475569;
+      --gray-800:      #1e293b;
+      --radius:        12px;
+      --shadow:        0 4px 24px rgba(10,22,40,.10);
+      --shadow-sm:     0 2px 8px rgba(10,22,40,.07);
     }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--gray-50);
-      color: var(--gray-800);
-      line-height: 1.6;
-    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--gray-50);color:var(--gray-800);line-height:1.6}
 
     /* ── HEADER ── */
-    header {
-      background: linear-gradient(135deg, var(--brand-dark) 0%, var(--brand-blue) 60%, var(--brand-mid) 100%);
-      color: var(--white);
-      padding: 48px 40px 40px;
-      position: relative;
-      overflow: hidden;
-    }
-    header::before {
-      content: '';
-      position: absolute;
-      top: -60px; right: -60px;
-      width: 320px; height: 320px;
-      background: rgba(59,130,246,0.12);
-      border-radius: 50%;
-    }
-    header::after {
-      content: '';
-      position: absolute;
-      bottom: -40px; left: -40px;
-      width: 200px; height: 200px;
-      background: rgba(255,255,255,0.05);
-      border-radius: 50%;
-    }
-    .header-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 1;
-    }
-    .header-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 100px;
-      padding: 6px 16px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.85);
-      margin-bottom: 20px;
-    }
-    .header-badge span { font-size: 16px; }
-    header h1 {
-      font-size: clamp(24px, 4vw, 40px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      margin-bottom: 10px;
-    }
-    header h1 em {
-      font-style: normal;
-      color: #93c5fd;
-    }
-    header p.subtitle {
-      font-size: 15px;
-      color: rgba(255,255,255,0.65);
-      margin-bottom: 28px;
-    }
-    .header-meta {
-      display: flex;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-    .meta-chip {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255,255,255,0.10);
-      border-radius: 8px;
-      padding: 8px 14px;
-      font-size: 13px;
-      color: rgba(255,255,255,0.8);
-    }
-    .meta-chip strong { color: white; }
+    header{background:linear-gradient(135deg,var(--brand-dark) 0%,var(--brand-blue) 60%,var(--brand-mid) 100%);color:#fff;padding:48px 40px 40px;position:relative;overflow:hidden}
+    header::before{content:'';position:absolute;top:-60px;right:-60px;width:320px;height:320px;background:rgba(59,130,246,.12);border-radius:50%}
+    header::after{content:'';position:absolute;bottom:-40px;left:-40px;width:200px;height:200px;background:rgba(255,255,255,.05);border-radius:50%}
+    .header-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1}
+    .header-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:100px;padding:6px 16px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.85);margin-bottom:20px}
+    header h1{font-size:clamp(24px,4vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-bottom:10px}
+    header h1 em{font-style:normal;color:#93c5fd}
+    header p.subtitle{font-size:15px;color:rgba(255,255,255,.65);margin-bottom:28px}
+    .header-meta{display:flex;gap:16px;flex-wrap:wrap}
+    .meta-chip{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.10);border-radius:8px;padding:8px 14px;font-size:13px;color:rgba(255,255,255,.8)}
+    .meta-chip strong{color:#fff}
 
     /* ── LAYOUT ── */
-    main {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 40px 24px 80px;
-    }
+    main{max-width:1100px;margin:0 auto;padding:40px 24px 80px}
 
     /* ── SECTION TITLES ── */
-    .section-label {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 48px 0 24px;
-    }
-    .section-label .platform-icon {
-      width: 40px; height: 40px;
-      border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 20px;
-      flex-shrink: 0;
-    }
-    .platform-icon.fb  { background: #1877f2; }
-    .platform-icon.ig  { background: linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); }
-    .section-label h2 {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--brand-dark);
-    }
-    .section-label p {
-      font-size: 13px;
-      color: var(--gray-600);
-      margin-top: 2px;
-    }
-    .divider {
-      height: 2px;
-      background: linear-gradient(90deg, var(--brand-accent), transparent);
-      border-radius: 2px;
-      margin-bottom: 28px;
-    }
+    .section-label{display:flex;align-items:center;gap:12px;margin:48px 0 24px}
+    .platform-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+    .platform-icon.fb{background:#1877f2}
+    .platform-icon.ig{background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+    .platform-icon.diag{background:linear-gradient(135deg,#0a1628,#2557a7)}
+    .platform-icon.ins{background:#6366f1}
+    .platform-icon.strat{background:linear-gradient(135deg,#065f46,#059669)}
+    .platform-icon.aud{background:linear-gradient(135deg,#7c3aed,#a855f7)}
+    .section-label h2{font-size:22px;font-weight:700;color:var(--brand-dark)}
+    .section-label p{font-size:13px;color:var(--gray-600);margin-top:2px}
+    .divider{height:2px;background:linear-gradient(90deg,var(--brand-accent),transparent);border-radius:2px;margin-bottom:28px}
 
-    /* ── HIGHLIGHT CARDS (KPI TILES) ── */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 16px;
-      margin-bottom: 32px;
-    }
-    .kpi-card {
-      background: var(--white);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
-      border: 1px solid var(--gray-200);
-      transition: box-shadow .2s;
-    }
-    .kpi-card:hover { box-shadow: var(--shadow); }
-    .kpi-card .label {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--gray-400);
-      margin-bottom: 10px;
-    }
-    .kpi-row {
-      display: flex;
-      gap: 16px;
-    }
-    .kpi-month {
-      flex: 1;
-    }
-    .kpi-month .month-tag {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 2px 7px;
-      border-radius: 4px;
-      display: inline-block;
-      margin-bottom: 4px;
-    }
-    .feb .month-tag  { background:#e2e8f0; color:#64748b; }
-    .mar .month-tag  { background:#dbeafe; color:#1d4ed8; }
-    .kpi-month .value {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--brand-dark);
-      line-height: 1.2;
-    }
-    .kpi-month .delta {
-      font-size: 11px;
-      font-weight: 600;
-      margin-top: 3px;
-    }
-    .delta.up   { color: var(--positive); }
-    .delta.down { color: var(--negative); }
-    .delta.neut { color: var(--neutral); }
+    /* ── KPI GRID ── */
+    .kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:24px}
+    .kpi-card{background:var(--white);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-sm);border:1px solid var(--gray-200);transition:box-shadow .2s}
+    .kpi-card:hover{box-shadow:var(--shadow)}
+    .kpi-card .label{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-400);margin-bottom:10px}
+    .kpi-row{display:flex;gap:16px}
+    .kpi-month{flex:1}
+    .month-tag{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:4px;display:inline-block;margin-bottom:4px}
+    .feb .month-tag{background:#e2e8f0;color:#64748b}
+    .mar .month-tag{background:#dbeafe;color:#1d4ed8}
+    .kpi-month .value{font-size:20px;font-weight:800;color:var(--brand-dark);line-height:1.2}
+    .kpi-month .delta{font-size:11px;font-weight:600;margin-top:3px}
+    .delta.up{color:var(--positive)}
+    .delta.down{color:var(--negative)}
+    .delta.neut{color:var(--neutral)}
 
-    /* ── ORGANIC HIGHLIGHT ── */
-    .organic-banner {
-      background: linear-gradient(135deg, #eff6ff, #dbeafe);
-      border: 1.5px solid #bfdbfe;
-      border-radius: var(--radius);
-      padding: 20px 24px;
-      margin-bottom: 28px;
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-    .organic-banner .icon { font-size: 32px; }
-    .organic-banner h3 { font-size: 15px; font-weight: 700; color: var(--brand-dark); margin-bottom: 4px; }
-    .organic-banner p  { font-size: 13px; color: var(--gray-600); }
-    .organic-stats {
-      display: flex;
-      gap: 24px;
-      margin-left: auto;
-      flex-wrap: wrap;
-    }
-    .organic-stat { text-align: center; }
-    .organic-stat .os-val { font-size: 22px; font-weight: 800; color: var(--brand-mid); }
-    .organic-stat .os-label { font-size: 11px; color: var(--gray-600); }
-    .organic-stat .os-delta { font-size: 12px; font-weight: 600; color: var(--positive); }
+    /* ── ORGANIC BANNER ── */
+    .organic-banner{background:linear-gradient(135deg,#eff6ff,#dbeafe);border:1.5px solid #bfdbfe;border-radius:var(--radius);padding:20px 24px;margin-bottom:24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+    .organic-banner .icon{font-size:32px}
+    .organic-banner h3{font-size:15px;font-weight:700;color:var(--brand-dark);margin-bottom:4px}
+    .organic-banner p{font-size:13px;color:var(--gray-600)}
+    .organic-stats{display:flex;gap:24px;margin-left:auto;flex-wrap:wrap}
+    .organic-stat{text-align:center}
+    .organic-stat .os-val{font-size:22px;font-weight:800;color:var(--brand-mid)}
+    .organic-stat .os-label{font-size:11px;color:var(--gray-600)}
+    .organic-stat .os-delta{font-size:12px;font-weight:600;color:var(--positive)}
 
     /* ── CHARTS ── */
-    .charts-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      margin-bottom: 28px;
-    }
-    @media (max-width: 680px) { .charts-grid { grid-template-columns: 1fr; } }
-    .chart-card {
-      background: var(--white);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
-      border: 1px solid var(--gray-200);
-    }
-    .chart-card h4 {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--gray-600);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 20px;
-    }
-    .chart-wrap { position: relative; height: 220px; }
+    .charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px}
+    @media(max-width:680px){.charts-grid{grid-template-columns:1fr}}
+    .chart-card{background:var(--white);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm);border:1px solid var(--gray-200)}
+    .chart-card h4{font-size:13px;font-weight:700;color:var(--gray-600);text-transform:uppercase;letter-spacing:.05em;margin-bottom:20px}
+    .chart-wrap{position:relative;height:220px}
 
     /* ── TABLE ── */
-    .table-card {
-      background: var(--white);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
-      border: 1px solid var(--gray-200);
-      margin-bottom: 20px;
-      overflow-x: auto;
-    }
-    .table-card h4 {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--gray-600);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 18px;
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    thead th {
-      padding: 10px 14px;
-      text-align: left;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--gray-400);
-      background: var(--gray-50);
-      border-bottom: 2px solid var(--gray-200);
-    }
-    tbody tr { border-bottom: 1px solid var(--gray-100); transition: background .15s; }
-    tbody tr:last-child { border-bottom: none; }
-    tbody tr:hover { background: var(--gray-50); }
-    tbody td { padding: 11px 14px; color: var(--gray-800); }
-    td.metric  { font-weight: 600; }
-    td.organic { color: var(--brand-mid); font-weight: 700; }
-    td.delta-pos { color: var(--positive); font-weight: 700; }
-    td.delta-neg { color: var(--negative); font-weight: 700; }
-    td.highlight { background: #eff6ff; }
-    .badge-organic {
-      display: inline-flex; align-items: center; gap: 4px;
-      background: #dbeafe; color: #1d4ed8;
-      border-radius: 6px; padding: 2px 8px;
-      font-size: 11px; font-weight: 700;
-    }
-    .badge-paid {
-      display: inline-flex; align-items: center; gap: 4px;
-      background: #f1f5f9; color: #64748b;
-      border-radius: 6px; padding: 2px 8px;
-      font-size: 11px; font-weight: 700;
-    }
+    .table-card{background:var(--white);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm);border:1px solid var(--gray-200);margin-bottom:20px;overflow-x:auto}
+    .table-card h4{font-size:13px;font-weight:700;color:var(--gray-600);text-transform:uppercase;letter-spacing:.05em;margin-bottom:18px}
+    table{width:100%;border-collapse:collapse;font-size:14px}
+    thead th{padding:10px 14px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gray-400);background:var(--gray-50);border-bottom:2px solid var(--gray-200)}
+    tbody tr{border-bottom:1px solid var(--gray-100);transition:background .15s}
+    tbody tr:last-child{border-bottom:none}
+    tbody tr:hover{background:var(--gray-50)}
+    tbody td{padding:11px 14px;color:var(--gray-800)}
+    td.metric{font-weight:600}
+    td.organic{color:var(--brand-mid);font-weight:700}
+    td.delta-pos{color:var(--positive);font-weight:700}
+    td.delta-neg{color:var(--negative);font-weight:700}
+    .badge-organic{display:inline-flex;align-items:center;gap:4px;background:#dbeafe;color:#1d4ed8;border-radius:6px;padding:2px 8px;font-size:11px;font-weight:700}
+    .badge-paid{display:inline-flex;align-items:center;gap:4px;background:#f1f5f9;color:#64748b;border-radius:6px;padding:2px 8px;font-size:11px;font-weight:700}
 
-    /* ── INSIGHTS ── */
-    .insights-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 16px;
-      margin-top: 28px;
-    }
-    .insight-card {
-      background: var(--white);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
-      border: 1px solid var(--gray-200);
-      border-left: 4px solid var(--brand-accent);
-    }
-    .insight-card.warning { border-left-color: var(--neutral); }
-    .insight-card.positive { border-left-color: var(--positive); }
-    .insight-card.alert   { border-left-color: var(--negative); }
-    .insight-card .i-icon { font-size: 22px; margin-bottom: 8px; }
-    .insight-card h4 { font-size: 14px; font-weight: 700; color: var(--brand-dark); margin-bottom: 6px; }
-    .insight-card p  { font-size: 13px; color: var(--gray-600); line-height: 1.55; }
+    /* ── INLINE ANALYSIS BOX ── */
+    .analysis-box{background:#f8fafc;border:1px solid var(--gray-200);border-left:4px solid var(--brand-accent);border-radius:var(--radius);padding:24px 28px;margin-bottom:28px}
+    .analysis-box.fb-analysis{border-left-color:#1877f2}
+    .analysis-box.ig-analysis{border-left-color:#e6683c}
+    .analysis-box.aud-analysis{border-left-color:#a855f7}
+    .analysis-box.posts-analysis{border-left-color:#059669}
+    .analysis-box h4{font-size:14px;font-weight:800;color:var(--brand-dark);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+    .analysis-points{display:flex;flex-direction:column;gap:10px}
+    .analysis-point{display:flex;gap:12px;align-items:flex-start}
+    .ap-icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;margin-top:1px}
+    .ap-icon.pos{background:#dcfce7}
+    .ap-icon.neg{background:#fee2e2}
+    .ap-icon.neu{background:#fef3c7}
+    .ap-icon.info{background:#dbeafe}
+    .ap-text{font-size:13px;color:var(--gray-600);line-height:1.6}
+    .ap-text strong{color:var(--brand-dark)}
 
-    /* ── STRATEGIC BOX ── */
-    .strategy-box {
-      background: linear-gradient(135deg, var(--brand-dark), var(--brand-blue));
-      color: white;
-      border-radius: var(--radius);
-      padding: 32px 36px;
-      margin-top: 48px;
-    }
-    .strategy-box h3 {
-      font-size: 18px; font-weight: 800;
-      margin-bottom: 16px;
-      color: #93c5fd;
-      letter-spacing: -0.01em;
-    }
-    .strategy-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-    .strategy-list li {
-      display: flex; gap: 12px; align-items: flex-start;
-      font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.55;
-    }
-    .strategy-list li .bullet {
-      width: 22px; height: 22px;
-      background: rgba(59,130,246,0.35);
-      border-radius: 6px; display: flex; align-items: center; justify-content: center;
-      font-size: 12px; flex-shrink: 0; margin-top: 2px;
-    }
+    /* ── DIAGNÓSTICO ── */
+    .diag-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-bottom:24px}
+    .diag-card{background:var(--white);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow-sm);border:1px solid var(--gray-200);border-top:3px solid var(--brand-accent)}
+    .diag-card.fb-card{border-top-color:#1877f2}
+    .diag-card.ig-card{border-top-color:#e6683c}
+    .diag-card .dc-platform{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-400);margin-bottom:8px}
+    .diag-card .dc-val{font-size:28px;font-weight:800;color:var(--brand-dark);line-height:1}
+    .diag-card .dc-label{font-size:12px;color:var(--gray-600);margin-top:4px}
+    .diag-card .dc-sub{font-size:11px;color:var(--gray-400);margin-top:8px;padding-top:8px;border-top:1px solid var(--gray-100)}
+    .diag-summary{background:linear-gradient(135deg,var(--brand-dark),var(--brand-blue));color:#fff;border-radius:var(--radius);padding:28px 32px;margin-bottom:28px}
+    .diag-summary h3{font-size:16px;font-weight:800;color:#93c5fd;margin-bottom:12px}
+    .diag-summary p{font-size:14px;color:rgba(255,255,255,.8);line-height:1.65}
+    .diag-summary p+p{margin-top:10px}
+
+    /* ── DEMOGRAPHICS ── */
+    .demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px}
+    @media(max-width:700px){.demo-grid{grid-template-columns:1fr}}
+    .demo-card{background:var(--white);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm);border:1px solid var(--gray-200)}
+    .demo-card h4{font-size:13px;font-weight:700;color:var(--gray-600);text-transform:uppercase;letter-spacing:.05em;margin-bottom:16px}
+    .demo-platform-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:8px;font-size:12px;font-weight:700;margin-bottom:14px}
+    .demo-platform-badge.fb{background:#e7f0fd;color:#1877f2}
+    .demo-platform-badge.ig{background:#fce7f3;color:#be185d}
+    .demo-stat-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--gray-100)}
+    .demo-stat-row:last-child{border-bottom:none}
+    .demo-stat-row .ds-label{font-size:13px;color:var(--gray-600)}
+    .demo-stat-row .ds-val{font-size:13px;font-weight:700;color:var(--brand-dark)}
+    .gender-bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:10px 0 6px}
+    .gb-women{background:#ec4899;border-radius:4px 0 0 4px}
+    .gb-men{background:#3b82f6;border-radius:0 4px 4px 0}
+    .gender-legend{display:flex;gap:16px;font-size:11px;color:var(--gray-600)}
+    .gl-item{display:flex;align-items:center;gap:5px}
+    .gl-dot{width:8px;height:8px;border-radius:50%}
+    .city-bar-wrap{margin-top:12px}
+    .city-bar-item{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+    .city-bar-item .city-name{font-size:12px;color:var(--gray-600);width:140px;flex-shrink:0}
+    .city-bar-item .bar-track{flex:1;height:6px;background:var(--gray-100);border-radius:3px;overflow:hidden}
+    .city-bar-item .bar-fill{height:100%;background:var(--brand-accent);border-radius:3px;transition:width .3s}
+    .city-bar-item .bar-pct{font-size:11px;font-weight:700;color:var(--brand-mid);width:36px;text-align:right;flex-shrink:0}
+    .country-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .country-chip{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:8px;padding:5px 10px;font-size:12px;color:var(--gray-700)}
+    .country-chip strong{color:var(--brand-mid)}
+
+    /* ── INSIGHTS GRID ── */
+    .insights-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-bottom:28px}
+    .insight-card{background:var(--white);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-sm);border:1px solid var(--gray-200);border-left:4px solid var(--brand-accent)}
+    .insight-card.warning{border-left-color:var(--neutral)}
+    .insight-card.positive{border-left-color:var(--positive)}
+    .insight-card.alert{border-left-color:var(--negative)}
+    .insight-card .i-icon{font-size:22px;margin-bottom:8px}
+    .insight-card h4{font-size:14px;font-weight:700;color:var(--brand-dark);margin-bottom:6px}
+    .insight-card p{font-size:13px;color:var(--gray-600);line-height:1.55}
+
+    /* ── STRATEGY BOX ── */
+    .strategy-box{background:linear-gradient(135deg,var(--brand-dark),var(--brand-blue));color:#fff;border-radius:var(--radius);padding:32px 36px;margin-bottom:32px}
+    .strategy-box h3{font-size:18px;font-weight:800;margin-bottom:16px;color:#93c5fd;letter-spacing:-.01em}
+    .strategy-list{list-style:none;display:flex;flex-direction:column;gap:12px}
+    .strategy-list li{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:rgba(255,255,255,.85);line-height:1.55}
+    .strategy-list li .bullet{width:24px;height:24px;background:rgba(59,130,246,.35);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;margin-top:1px;font-weight:800}
+
+    /* ── OPPORTUNITY CARDS ── */
+    .opp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:24px}
+    .opp-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:var(--radius);padding:20px}
+    .opp-card .opp-tag{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#93c5fd;margin-bottom:8px}
+    .opp-card h4{font-size:14px;font-weight:700;color:#fff;margin-bottom:6px}
+    .opp-card p{font-size:12px;color:rgba(255,255,255,.7);line-height:1.55}
 
     /* ── TOP POSTS ── */
-    .posts-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 14px;
-      margin-top: 4px;
-    }
-    .post-card {
-      background: var(--white);
-      border-radius: 10px;
-      padding: 16px;
-      box-shadow: var(--shadow-sm);
-      border: 1px solid var(--gray-200);
-    }
-    .post-card .post-month {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.05em;
-      text-transform: uppercase; color: var(--gray-400); margin-bottom: 6px;
-    }
-    .post-card .post-title {
-      font-size: 13px; font-weight: 600; color: var(--brand-dark); margin-bottom: 10px; line-height: 1.4;
-    }
-    .post-card .post-stats {
-      display: flex; gap: 10px; flex-wrap: wrap;
-    }
-    .post-stat { font-size: 12px; color: var(--gray-600); }
-    .post-stat strong { color: var(--brand-dark); }
+    .top-posts-month-title{display:flex;align-items:center;gap:10px;margin:24px 0 16px}
+    .month-pill{padding:5px 14px;border-radius:100px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+    .month-pill.feb{background:#e2e8f0;color:#475569}
+    .month-pill.mar{background:#dbeafe;color:#1d4ed8}
+    .top-posts-month-title hr{flex:1;border:none;border-top:1px solid var(--gray-200)}
+    .posts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+    .post-card{background:var(--white);border-radius:12px;overflow:hidden;box-shadow:var(--shadow-sm);border:1px solid var(--gray-200);display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+    .post-card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+    .post-thumb{height:120px;display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0}
+    .post-thumb .thumb-icon{font-size:36px;opacity:.85}
+    .post-thumb .type-badge{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.55);color:#fff;font-size:10px;font-weight:700;letter-spacing:.05em;padding:3px 8px;border-radius:20px;text-transform:uppercase}
+    .post-thumb .rank-badge{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--brand-dark)}
+    .post-body{padding:14px;flex:1;display:flex;flex-direction:column;gap:8px}
+    .post-date{font-size:11px;color:var(--gray-400);font-weight:600}
+    .post-title{font-size:13px;font-weight:700;color:var(--brand-dark);line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .post-kpis{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:auto}
+    .post-kpi{background:var(--gray-50);border-radius:7px;padding:6px 8px}
+    .post-kpi .pk-val{font-size:14px;font-weight:800;color:var(--brand-dark);line-height:1}
+    .post-kpi .pk-label{font-size:10px;color:var(--gray-400);margin-top:2px}
+    .post-interactions{display:flex;gap:6px;flex-wrap:wrap;padding:8px 14px 12px;border-top:1px solid var(--gray-100)}
+    .pi-chip{font-size:12px;color:var(--gray-600);background:var(--gray-100);border-radius:6px;padding:3px 8px;display:flex;align-items:center;gap:4px}
+    .pi-chip strong{color:var(--brand-dark);font-weight:700}
+    .post-watch{font-size:11px;color:var(--gray-400);padding:0 14px 10px}
 
     /* ── FOOTER ── */
-    footer {
-      text-align: center;
-      padding: 32px;
-      font-size: 12px;
-      color: var(--gray-400);
-      border-top: 1px solid var(--gray-200);
-      margin-top: 40px;
-    }
-    footer strong { color: var(--gray-600); }
+    footer{text-align:center;padding:32px;font-size:12px;color:var(--gray-400);border-top:1px solid var(--gray-200);margin-top:40px}
+    footer strong{color:var(--gray-600)}
 
-    /* ── RESPONSIVE ── */
-    @media (max-width: 600px) {
-      header { padding: 32px 20px 28px; }
-      main { padding: 24px 16px 60px; }
-      .kpi-grid { grid-template-columns: 1fr 1fr; }
-      .organic-stats { margin-left: 0; }
+    @media(max-width:600px){
+      header{padding:32px 20px 28px}
+      main{padding:24px 16px 60px}
+      .kpi-grid{grid-template-columns:1fr 1fr}
+      .organic-stats{margin-left:0}
+      .strategy-box{padding:24px 20px}
     }
   </style>
 </head>
 <body>
 
-<!-- ═══════════════════════════════════════════════ HEADER -->
+<!-- ══════════════════════════════════════════════════════ HEADER -->
 <header>
   <div class="header-inner">
-    <div class="header-badge">
-      <span>📊</span> Relatório de Social Media
-    </div>
+    <div class="header-badge">📊 Relatório de Social Media</div>
     <h1>IBS Brasil — <em>Fev × Mar 2026</em></h1>
     <p class="subtitle">Análise comparativa de desempenho orgânico e pago · Facebook &amp; Instagram</p>
     <div class="header-meta">
-      <div class="meta-chip">📅 <strong>Período:</strong> 01/02/2026 – 31/03/2026</div>
+      <div class="meta-chip">📅 <strong>Período:</strong> 01/02 – 31/03/2026</div>
       <div class="meta-chip">🌐 <strong>Canais:</strong> Facebook · Instagram</div>
       <div class="meta-chip">🎯 <strong>Foco:</strong> KPIs Orgânicos</div>
-      <div class="meta-chip">📌 <strong>Conta:</strong> IBS Brasil (Camada 3 — Aquisição)</div>
+      <div class="meta-chip">📌 <strong>Conta:</strong> IBS Brasil</div>
     </div>
   </div>
 </header>
 
 <main>
 
-  <!-- ═══════════════════════════════════════════ FACEBOOK -->
-  <div class="section-label">
-    <div class="platform-icon fb">📘</div>
-    <div>
-      <h2>Facebook IBS Brasil</h2>
-      <p>Visão geral do desempenho — Fevereiro vs Março 2026</p>
+<!-- ══════════════════════════════════════════════════════ DIAGNÓSTICO -->
+<div class="section-label">
+  <div class="platform-icon diag">🔎</div>
+  <div><h2>Diagnóstico Geral</h2><p>Panorama consolidado da presença digital da IBS Brasil em fevereiro e março de 2026</p></div>
+</div>
+<div class="divider"></div>
+
+<div class="diag-summary">
+  <h3>Resumo Executivo</h3>
+  <p>A IBS Brasil opera em duas plataformas ativas — Instagram (40,4k seguidores) e Facebook (28,4k seguidores). Em março, ambas registraram crescimento expressivo em visualizações e interações, mas esse crescimento é <strong>quase inteiramente impulsionado por mídia paga</strong>: menos de 2,5% das visualizações no Instagram e menos de 0,5% no Facebook são de origem orgânica.</p>
+  <p>O dado mais estratégico do período é o crescimento dos <strong>cliques no link</strong> — no Instagram, saltou de 5,6 mil para 11,3 mil (+101,8%), conectando diretamente as redes sociais ao funil de aquisição. Esse é o principal indicador de que o investimento em mídia está gerando impacto real no topo do funil comercial.</p>
+</div>
+
+<div class="diag-grid">
+  <div class="diag-card ig-card">
+    <div class="dc-platform">📸 Instagram</div>
+    <div class="dc-val">40.439</div>
+    <div class="dc-label">Seguidores totais</div>
+    <div class="dc-sub">70,4% mulheres · Faixa dom. 25–34 · 92,8% Brasil</div>
+  </div>
+  <div class="diag-card fb-card">
+    <div class="dc-platform">📘 Facebook</div>
+    <div class="dc-val">28.405</div>
+    <div class="dc-label">Seguidores totais</div>
+    <div class="dc-sub">63,4% mulheres · Faixa dom. 25–34 · 86,8% Brasil</div>
+  </div>
+  <div class="diag-card ig-card">
+    <div class="dc-platform">📸 Instagram — Março</div>
+    <div class="dc-val">2,11%</div>
+    <div class="dc-label">Participação orgânica nas views</div>
+    <div class="dc-sub">vs. 0,96% em fevereiro · +1,15 p.p.</div>
+  </div>
+  <div class="diag-card fb-card">
+    <div class="dc-platform">📘 Facebook — Março</div>
+    <div class="dc-val">0,32%</div>
+    <div class="dc-label">Participação orgânica nas views</div>
+    <div class="dc-sub">vs. 0,53% em fevereiro · ↓ 0,21 p.p.</div>
+  </div>
+  <div class="diag-card ig-card">
+    <div class="dc-platform">📸 Cliques no link — Instagram</div>
+    <div class="dc-val">+101,8%</div>
+    <div class="dc-label">Fev → Mar (5,6k → 11,3k)</div>
+    <div class="dc-sub">Principal KPI de funil do período</div>
+  </div>
+  <div class="diag-card fb-card">
+    <div class="dc-platform">📘 Cliques no link — Facebook</div>
+    <div class="dc-val">+875%</div>
+    <div class="dc-label">Fev → Mar (513 → 5.000)</div>
+    <div class="dc-sub">Crescimento quase totalmente pago</div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════ FACEBOOK -->
+<div class="section-label">
+  <div class="platform-icon fb">📘</div>
+  <div><h2>Facebook IBS Brasil</h2><p>Visão geral + Resultados · Fevereiro vs Março 2026</p></div>
+</div>
+<div class="divider"></div>
+
+<!-- KPI Cards Facebook -->
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="label">Visualizações Totais</div>
+    <div class="kpi-row">
+      <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">123,9k</div><div class="delta down">↓ 7,3%</div></div>
+      <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">801,3k</div><div class="delta up">↑ 486,7%</div></div>
     </div>
   </div>
-  <div class="divider"></div>
-
-  <!-- KPI Cards Facebook -->
-  <div class="kpi-grid">
-
-    <div class="kpi-card">
-      <div class="label">Visualizações Totais</div>
-      <div class="kpi-row">
-        <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">123,9k</div><div class="delta down">↓ 7,3%</div></div>
-        <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">801,3k</div><div class="delta up">↑ 486,7%</div></div>
-      </div>
-    </div>
-
-    <div class="kpi-card" style="border-color:#bfdbfe;">
-      <div class="label">🌱 Views Orgânicas</div>
-      <div class="kpi-row">
-        <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">658</div><div class="delta down">↓ 42,6%</div></div>
-        <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">2.535</div><div class="delta up">↑ 228,8%</div></div>
-      </div>
-    </div>
-
-    <div class="kpi-card">
-      <div class="label">💰 Views de Anúncios</div>
-      <div class="kpi-row">
-        <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">123,2k</div><div class="delta down">↓ 7%</div></div>
-        <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">798,7k</div><div class="delta up">↑ 488,1%</div></div>
-      </div>
-    </div>
-
-    <div class="kpi-card">
-      <div class="label">Visualizadores Únicos</div>
-      <div class="kpi-row">
-        <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">64,2k</div><div class="delta up">↑ 14,5%</div></div>
-        <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">341k</div><div class="delta up">↑ 400%</div></div>
-      </div>
-    </div>
-
-    <div class="kpi-card">
-      <div class="label">Interações</div>
-      <div class="kpi-row">
-        <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">98</div><div class="delta down">↓ 39,1%</div></div>
-        <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">500</div><div class="delta up">↑ 334,8%</div></div>
-      </div>
-    </div>
-
-    <div class="kpi-card">
-      <div class="label">Views 3 Segundos</div>
-      <div class="kpi-row">
-        <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">110</div><div class="delta down">↓ 78,6%</div></div>
-        <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">131</div><div class="delta down">↓ 5,1%</div></div>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- Organic Banner Facebook -->
-  <div class="organic-banner">
-    <div class="icon">🔍</div>
-    <div>
-      <h3>Participação Orgânica no Total</h3>
-      <p>O crescimento de março foi quase inteiramente impulsionado por anúncios pagos</p>
-    </div>
-    <div class="organic-stats">
-      <div class="organic-stat">
-        <div class="os-val">0,53%</div>
-        <div class="os-label">Orgânico / Total FEV</div>
-      </div>
-      <div class="organic-stat">
-        <div class="os-val">0,32%</div>
-        <div class="os-label">Orgânico / Total MAR</div>
-      </div>
-      <div class="organic-stat">
-        <div class="os-val os-delta">+228,8%</div>
-        <div class="os-label">Crescimento orgânico</div>
-      </div>
+  <div class="kpi-card" style="border-color:#bfdbfe">
+    <div class="label">🌱 Views Orgânicas</div>
+    <div class="kpi-row">
+      <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">658</div><div class="delta down">↓ 42,6%</div></div>
+      <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">2.535</div><div class="delta up">↑ 228,8%</div></div>
     </div>
   </div>
-
-  <!-- Charts Facebook -->
-  <div class="charts-grid">
-    <div class="chart-card">
-      <h4>Visualizações: Orgânico vs Pago</h4>
-      <div class="chart-wrap"><canvas id="fb-views-chart"></canvas></div>
+  <div class="kpi-card">
+    <div class="label">💰 Views Pagas</div>
+    <div class="kpi-row">
+      <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">123,2k</div><div class="delta down">↓ 7%</div></div>
+      <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">798,7k</div><div class="delta up">↑ 488,1%</div></div>
     </div>
-    <div class="chart-card">
-      <h4>Visualizações por Formato</h4>
-      <div class="chart-wrap"><canvas id="fb-format-chart"></canvas></div>
+  </div>
+  <div class="kpi-card">
+    <div class="label">Visualizadores Únicos</div>
+    <div class="kpi-row">
+      <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">64,2k</div><div class="delta up">↑ 14,5%</div></div>
+      <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">341k</div><div class="delta up">↑ 400%</div></div>
+    </div>
+  </div>
+  <div class="kpi-card">
+    <div class="label">Interações</div>
+    <div class="kpi-row">
+      <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">98</div><div class="delta down">↓ 39,1%</div></div>
+      <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">500</div><div class="delta up">↑ 334,8%</div></div>
+    </div>
+  </div>
+  <div class="kpi-card">
+    <div class="label">Cliques no Link</div>
+    <div class="kpi-row">
+      <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">513</div><div class="delta down">↓ 19,8%</div></div>
+      <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">5.000</div><div class="delta up">↑ 783,7%</div></div>
+    </div>
+  </div>
+  <div class="kpi-card">
+    <div class="label">Visitas à Página</div>
+    <div class="kpi-row">
+      <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">448</div><div class="delta down">↓ 12%</div></div>
+      <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">1.500</div><div class="delta up">↑ 197,5%</div></div>
+    </div>
+  </div>
+  <div class="kpi-card">
+    <div class="label">Novos Seguidores</div>
+    <div class="kpi-row">
+      <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">16</div><div class="delta up">↑ 6,7%</div></div>
+      <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">64</div><div class="delta up">↑ 300%</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="organic-banner">
+  <div class="icon">🔍</div>
+  <div>
+    <h3>Participação Orgânica no Total — Facebook</h3>
+    <p>O crescimento de março no Facebook foi quase 100% pago. Orgânico representa menos de 0,5% das views</p>
+  </div>
+  <div class="organic-stats">
+    <div class="organic-stat"><div class="os-val">0,53%</div><div class="os-label">Orgânico FEV</div></div>
+    <div class="organic-stat"><div class="os-val">0,32%</div><div class="os-label">Orgânico MAR</div></div>
+    <div class="organic-stat"><div class="os-val os-delta">+228,8%</div><div class="os-label">Crescimento orgânico</div></div>
+  </div>
+</div>
+
+<div class="charts-grid">
+  <div class="chart-card">
+    <h4>Visualizações: Orgânico vs Pago</h4>
+    <div class="chart-wrap"><canvas id="fb-views-chart"></canvas></div>
+  </div>
+  <div class="chart-card">
+    <h4>Visualizações por Formato</h4>
+    <div class="chart-wrap"><canvas id="fb-format-chart"></canvas></div>
+  </div>
+</div>
+
+<div class="table-card">
+  <h4>Comparativo Detalhado — Facebook</h4>
+  <table>
+    <thead><tr><th>Métrica</th><th>Fevereiro</th><th>Março</th><th>Variação</th><th>Tipo</th></tr></thead>
+    <tbody>
+      <tr><td class="metric">Visualizações Totais</td><td>123.893</td><td>801.270</td><td class="delta-pos">↑ 486,7%</td><td><span class="badge-paid">💰 Pago</span></td></tr>
+      <tr style="background:#eff6ff"><td class="metric organic">Views Orgânicas</td><td>658</td><td>2.535</td><td class="delta-pos">↑ 228,8%</td><td><span class="badge-organic">🌱 Orgânico</span></td></tr>
+      <tr><td class="metric">Views de Anúncios</td><td>123.235</td><td>798.735</td><td class="delta-pos">↑ 488,1%</td><td><span class="badge-paid">💰 Pago</span></td></tr>
+      <tr><td class="metric">Visualizadores Únicos</td><td>64.216</td><td>341.012</td><td class="delta-pos">↑ 400%</td><td><span class="badge-paid">💰 Pago</span></td></tr>
+      <tr><td class="metric">Interações</td><td>98</td><td>500</td><td class="delta-pos">↑ 334,8%</td><td><span class="badge-organic">🌱 Orgânico</span></td></tr>
+      <tr><td class="metric">Cliques no Link</td><td>513</td><td>5.000</td><td class="delta-pos">↑ 875%</td><td><span class="badge-paid">💰 Pago</span></td></tr>
+      <tr><td class="metric">Visitas à Página</td><td>448</td><td>1.500</td><td class="delta-pos">↑ 197,5%</td><td><span class="badge-paid">💰 Pago</span></td></tr>
+      <tr><td class="metric">Novos Seguidores</td><td>16</td><td>64</td><td class="delta-pos">↑ 300%</td><td><span class="badge-organic">🌱 Orgânico</span></td></tr>
+      <tr><td class="metric">Views de 3 Seg</td><td>110</td><td>131</td><td class="delta-pos">↑ 19,1%</td><td><span class="badge-organic">🌱 Orgânico</span></td></tr>
+      <tr><td class="metric">Stories Publicados</td><td>0</td><td>0</td><td class="delta-neg">—</td><td><span class="badge-organic">🌱 Orgânico</span></td></tr>
+      <tr style="background:#fefce8"><td class="metric">% Orgânico do Total</td><td>0,53%</td><td>0,32%</td><td class="delta-neg">↓ 0,21 p.p.</td><td><span class="badge-organic">🌱 Orgânico</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Análise inline Facebook -->
+<div class="analysis-box fb-analysis">
+  <h4>📘 Análise — Facebook IBS Brasil</h4>
+  <div class="analysis-points">
+    <div class="analysis-point">
+      <div class="ap-icon neg">⚠️</div>
+      <div class="ap-text"><strong>Orgânico caiu proporcionalmente.</strong> Apesar do crescimento absoluto de 658 → 2.535 views orgânicas (+228,8%), a participação orgânica no total <em>diminuiu</em> de 0,53% para 0,32%. O investimento em anúncios cresceu proporcionalmente muito mais, mascarando o desempenho real.</div>
+    </div>
+    <div class="analysis-point">
+      <div class="ap-icon neu">💡</div>
+      <div class="ap-text"><strong>Cliques no link: crescimento de anúncios, não de conteúdo.</strong> O salto de 513 → 5.000 cliques (+875%) é positivo para o funil, mas quase certamente vem de campanhas pagas — o Facebook em março tinha 99,68% das views originadas em anúncios. Não deve ser lido como resultado orgânico.</div>
+    </div>
+    <div class="analysis-point">
+      <div class="ap-icon neg">🚫</div>
+      <div class="ap-text"><strong>Stories: zero em ambos os meses.</strong> Stories têm distribuição privilegiada para seguidores ativos e custo zero. Com 28,4k seguidores no Facebook, essa é uma oportunidade de alcance orgânico gratuita completamente inexplorada.</div>
+    </div>
+    <div class="analysis-point">
+      <div class="ap-icon pos">✅</div>
+      <div class="ap-text"><strong>Reels com melhor distribuição relativa.</strong> Nos formatos, Reels passaram de 10.270 → 54.460 views (+430%), proporcionalmente superior ao crescimento geral (+487%). O algoritmo do Facebook ainda prioriza Reels para distribuição.</div>
+    </div>
+    <div class="analysis-point">
+      <div class="ap-icon info">📌</div>
+      <div class="ap-text"><strong>Seguidores novos ainda muito baixos.</strong> 16 novos seguidores em fevereiro e 64 em março. Mesmo com +300% de crescimento, o volume absoluto indica que o Facebook não está sendo utilizado para crescimento de base — confirma seu papel secundário em relação ao Instagram.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════ INSTAGRAM -->
+<div class="section-label">
+  <div class="platform-icon ig">📸</div>
+  <div><h2>Instagram IBS Brasil</h2><p>Camada 3 — Aquisição e Receita · Fevereiro vs Março 2026</p></div>
+</div>
+<div class="divider"></div>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="label">Visualizações Totais</div>
+    <div class="kpi-row">
+      <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">1,75M</div><div class="delta down">↓ 15%</div></div>
+      <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">2,37M</div><div class="delta up">↑ 19,8%</div></div>
+    </div>
+  </div>
+  <div class="kpi-card" style="border-color:#bfdbfe">
+    <div class="label">🌱 Views Orgânicas</div>
+    <div class="kpi-row">
+      <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">16.919</div><div class="delta down">↓ 88,5%</div></div>
+      <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">50.165</div><div class="delta up">↑ 34%</div></div>
+    </div>
+  </div>
+  <div class="kpi-card">
+    <div class="label">💰 Views Pagas</div>
+    <div class="kpi-row">
+      <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">1,74M</div><div class="delta down">↓ 9,3%</div></div>
+      <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">2,32M</div><div class="delta up">↑ 19,5%</div></div>
+    </div>
+  </div>
+  <div class="kpi-card">
+    <div class="label">Alcance Total</div>
+    <div class="kpi-row">
+      <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">384,6k</div><div class="delta up">↑ 9,1%</div></div>
+      <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">500,5k</div><div class="delta up">↑ 20,8%</div></div>
+    </div>
+  </div>
+  <div class="kpi-card">
+    <div class="label">Interações</div>
+    <div class="kpi-row">
+      <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">2.900</div><div class="delta down">↓ 37,5%</div></div>
+      <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">6.000</div><div class="delta up">↑ 64,6%</div></div>
+    </div>
+  </div>
+  <div class="kpi-card" style="border-color:#bbf7d0">
+    <div class="label">🔗 Cliques no Link</div>
+    <div class="kpi-row">
+      <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">5.600</div><div class="delta down">↓ 11,6%</div></div>
+      <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">11.300</div><div class="delta up">↑ 78,4%</div></div>
+    </div>
+  </div>
+  <div class="kpi-card">
+    <div class="label">Visitas ao Perfil</div>
+    <div class="kpi-row">
+      <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">3.800</div><div class="delta down">↓ 43,2%</div></div>
+      <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">5.900</div><div class="delta up">↑ 9,5%</div></div>
+    </div>
+  </div>
+  <div class="kpi-card">
+    <div class="label">Novos Seguidores</div>
+    <div class="kpi-row">
+      <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">881</div><div class="delta down">↓ 20,9%</div></div>
+      <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">1.600</div><div class="delta up">↑ 51,1%</div></div>
+    </div>
+  </div>
+  <div class="kpi-card">
+    <div class="label">Taxa de Engajamento</div>
+    <div class="kpi-row">
+      <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">0,75%</div><div class="delta neut">—</div></div>
+      <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">1,20%</div><div class="delta up">↑ 0,45 p.p.</div></div>
+    </div>
+  </div>
+  <div class="kpi-card">
+    <div class="label">Posts Publicados</div>
+    <div class="kpi-row">
+      <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">8</div><div class="delta neut">—</div></div>
+      <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">25</div><div class="delta up">↑ 212%</div></div>
+    </div>
+  </div>
+  <div class="kpi-card">
+    <div class="label">Stories Publicados</div>
+    <div class="kpi-row">
+      <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">1</div><div class="delta neut">—</div></div>
+      <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">6</div><div class="delta up">↑ 500%</div></div>
+    </div>
+  </div>
+  <div class="kpi-card">
+    <div class="label">Média Views Org./Post</div>
+    <div class="kpi-row">
+      <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">~2.115</div><div class="delta neut">—</div></div>
+      <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">~2.007</div><div class="delta down">↓ 5,1%</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="organic-banner">
+  <div class="icon">📈</div>
+  <div>
+    <h3>Participação Orgânica — Instagram</h3>
+    <p>Volume triplicou (8→25 posts) mas a média orgânica por post se manteve — frequência não amplificou distribuição</p>
+  </div>
+  <div class="organic-stats">
+    <div class="organic-stat"><div class="os-val">0,96%</div><div class="os-label">Orgânico FEV</div></div>
+    <div class="organic-stat"><div class="os-val">2,11%</div><div class="os-label">Orgânico MAR</div></div>
+    <div class="organic-stat"><div class="os-val os-delta">+101,8%</div><div class="os-label">Cliques no link</div></div>
+  </div>
+</div>
+
+<div class="charts-grid">
+  <div class="chart-card">
+    <h4>Visualizações: Orgânico vs Pago</h4>
+    <div class="chart-wrap"><canvas id="ig-views-chart"></canvas></div>
+  </div>
+  <div class="chart-card">
+    <h4>KPIs de Funil (Fev × Mar)</h4>
+    <div class="chart-wrap"><canvas id="ig-funnel-chart"></canvas></div>
+  </div>
+</div>
+
+<div class="table-card">
+  <h4>Comparativo Detalhado — Instagram</h4>
+  <table>
+    <thead><tr><th>Métrica</th><th>Fevereiro</th><th>Março</th><th>Variação</th><th>Tipo</th></tr></thead>
+    <tbody>
+      <tr><td class="metric">Visualizações Totais</td><td>1.754.686</td><td>2.372.182</td><td class="delta-pos">↑ 19,8%</td><td><span class="badge-paid">💰 Pago</span></td></tr>
+      <tr style="background:#eff6ff"><td class="metric organic">Views Orgânicas</td><td>16.919</td><td>50.165</td><td class="delta-pos">↑ 196,5%</td><td><span class="badge-organic">🌱 Orgânico</span></td></tr>
+      <tr><td class="metric">Views de Anúncios</td><td>1.737.767</td><td>2.322.017</td><td class="delta-pos">↑ 19,5%</td><td><span class="badge-paid">💰 Pago</span></td></tr>
+      <tr><td class="metric">Alcance Total</td><td>384.600</td><td>500.500</td><td class="delta-pos">↑ 30,2%</td><td><span class="badge-paid">💰 Pago</span></td></tr>
+      <tr><td class="metric">Interações</td><td>2.900</td><td>6.000</td><td class="delta-pos">↑ 106,9%</td><td><span class="badge-organic">🌱 Orgânico</span></td></tr>
+      <tr style="background:#f0fdf4"><td class="metric" style="color:#16a34a">Cliques no Link</td><td>5.600</td><td>11.300</td><td class="delta-pos">↑ 101,8%</td><td><span class="badge-paid">💰 Pago</span></td></tr>
+      <tr><td class="metric">Visitas ao Perfil</td><td>3.800</td><td>5.900</td><td class="delta-pos">↑ 55,3%</td><td><span class="badge-organic">🌱 Orgânico</span></td></tr>
+      <tr><td class="metric">Novos Seguidores</td><td>881</td><td>1.600</td><td class="delta-pos">↑ 81,6%</td><td><span class="badge-organic">🌱 Orgânico</span></td></tr>
+      <tr style="background:#eff6ff"><td class="metric organic">Taxa de Engajamento</td><td>0,75%</td><td>1,20%</td><td class="delta-pos">↑ 0,45 p.p.</td><td><span class="badge-organic">🌱 Orgânico</span></td></tr>
+      <tr><td class="metric">Posts Publicados</td><td>8</td><td>25</td><td class="delta-pos">↑ 212%</td><td><span class="badge-organic">🌱 Orgânico</span></td></tr>
+      <tr><td class="metric">Stories Publicados</td><td>1</td><td>6</td><td class="delta-pos">↑ 500%</td><td><span class="badge-organic">🌱 Orgânico</span></td></tr>
+      <tr><td class="metric">Média views org./post</td><td>~2.115</td><td>~2.007</td><td class="delta-neg">↓ 5,1%</td><td><span class="badge-organic">🌱 Orgânico</span></td></tr>
+      <tr style="background:#fefce8"><td class="metric">% Orgânico do Total</td><td>0,96%</td><td>2,11%</td><td class="delta-pos">↑ 1,15 p.p.</td><td><span class="badge-organic">🌱 Orgânico</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Análise inline Instagram -->
+<div class="analysis-box ig-analysis">
+  <h4>📸 Análise — Instagram IBS Brasil</h4>
+  <div class="analysis-points">
+    <div class="analysis-point">
+      <div class="ap-icon pos">🔗</div>
+      <div class="ap-text"><strong>Cliques no link: o KPI mais estratégico do período.</strong> De 5.600 para 11.300 (+101,8%) — esse número conecta diretamente as redes sociais ao funil de vendas. É o principal sinal de que o investimento em mídia está gerando intenção real.</div>
+    </div>
+    <div class="analysis-point">
+      <div class="ap-icon pos">✅</div>
+      <div class="ap-text"><strong>Taxa de engajamento cresceu mesmo com volume triplicado.</strong> 0,75% → 1,20% sobre o alcance total. Mesmo publicando 3x mais, a relevância por post se manteve — sinal positivo de qualidade editorial em março.</div>
+    </div>
+    <div class="analysis-point">
+      <div class="ap-icon neu">💡</div>
+      <div class="ap-text"><strong>Mais volume não gerou mais alcance por post.</strong> A média de views orgânicas por post caiu de ~2.115 para ~2.007 (-5,1%). Triplicar publicações não amplificou a distribuição orgânica — o algoritmo não distribuiu mais por haver mais conteúdo.</div>
+    </div>
+    <div class="analysis-point">
+      <div class="ap-icon pos">👥</div>
+      <div class="ap-text"><strong>Seguidores novos: melhor crescimento relativo.</strong> 881 → 1.600 (+81,6%) foi o KPI de crescimento mais expressivo do mês no Instagram. Com 40,4k seguidores, cada novo seguidor representa um contato potencial sem necessidade de mídia paga futura.</div>
+    </div>
+    <div class="analysis-point">
+      <div class="ap-icon neg">⚠️</div>
+      <div class="ap-text"><strong>Stories ainda subutilizados.</strong> 1 story em fevereiro e 6 em março. Para uma conta com 40k+ seguidores, Stories diários seriam o canal orgânico de maior impacto disponível — distribuição gratuita para base ativa.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════ PÚBLICO -->
+<div class="section-label">
+  <div class="platform-icon aud">👥</div>
+  <div><h2>Público &amp; Dados Demográficos</h2><p>Perfil de seguidores e público potencial — Instagram vs Facebook</p></div>
+</div>
+<div class="divider"></div>
+
+<div class="demo-grid">
+  <!-- Instagram Demographics -->
+  <div class="demo-card">
+    <div class="demo-platform-badge ig">📸 Instagram</div>
+    <h4>Seguidores: 40.439</h4>
+    <div class="gender-bar">
+      <div class="gb-women" style="width:70.4%"></div>
+      <div class="gb-men" style="width:29.6%"></div>
+    </div>
+    <div class="gender-legend">
+      <div class="gl-item"><div class="gl-dot" style="background:#ec4899"></div> Mulheres 70,4%</div>
+      <div class="gl-item"><div class="gl-dot" style="background:#3b82f6"></div> Homens 29,6%</div>
+    </div>
+    <div style="margin-top:4px;font-size:12px;color:var(--gray-600)">Faixa dominante: <strong>25–34 anos</strong></div>
+    <div class="city-bar-wrap" style="margin-top:16px">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gray-400);margin-bottom:10px">Top Cidades</div>
+      <div class="city-bar-item"><span class="city-name">São Paulo, SP</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-pct">14,8%</span></div>
+      <div class="city-bar-item"><span class="city-name">Rio de Janeiro, RJ</span><div class="bar-track"><div class="bar-fill" style="width:38.5%"></div></div><span class="bar-pct">5,7%</span></div>
+      <div class="city-bar-item"><span class="city-name">Belo Horizonte, MG</span><div class="bar-track"><div class="bar-fill" style="width:18.2%"></div></div><span class="bar-pct">2,7%</span></div>
+      <div class="city-bar-item"><span class="city-name">Campinas, SP</span><div class="bar-track"><div class="bar-fill" style="width:12.2%"></div></div><span class="bar-pct">1,8%</span></div>
+      <div class="city-bar-item"><span class="city-name">Curitiba, PR</span><div class="bar-track"><div class="bar-fill" style="width:12.2%"></div></div><span class="bar-pct">1,8%</span></div>
+      <div class="city-bar-item"><span class="city-name">Fortaleza, CE</span><div class="bar-track"><div class="bar-fill" style="width:10.8%"></div></div><span class="bar-pct">1,6%</span></div>
+      <div class="city-bar-item"><span class="city-name">Salvador, BA</span><div class="bar-track"><div class="bar-fill" style="width:10.1%"></div></div><span class="bar-pct">1,5%</span></div>
+    </div>
+    <div style="margin-top:16px">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gray-400);margin-bottom:8px">Top Países</div>
+      <div class="country-chips">
+        <div class="country-chip">🇧🇷 Brasil <strong>92,8%</strong></div>
+        <div class="country-chip">🇺🇸 EUA <strong>1,3%</strong></div>
+        <div class="country-chip">🇵🇹 Portugal <strong>0,7%</strong></div>
+        <div class="country-chip">🇮🇪 Irlanda <strong>0,3%</strong></div>
+        <div class="country-chip">🇪🇸 Espanha <strong>0,3%</strong></div>
+        <div class="country-chip">🇦🇷 Argentina <strong>0,3%</strong></div>
+      </div>
     </div>
   </div>
 
-  <!-- Table Facebook -->
-  <div class="table-card">
-    <h4>Comparativo Detalhado — Facebook</h4>
-    <table>
-      <thead>
-        <tr>
-          <th>Métrica</th>
-          <th>Fevereiro 2026</th>
-          <th>Março 2026</th>
-          <th>Variação</th>
-          <th>Tipo</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="metric">Visualizações Totais</td>
-          <td>123.893</td>
-          <td>801.270</td>
-          <td class="delta-pos">↑ 486,7%</td>
-          <td><span class="badge-paid">💰 Pago</span></td>
-        </tr>
-        <tr style="background:#eff6ff;">
-          <td class="metric organic">Views Orgânicas</td>
-          <td>658</td>
-          <td>2.535</td>
-          <td class="delta-pos">↑ 228,8%</td>
-          <td><span class="badge-organic">🌱 Orgânico</span></td>
-        </tr>
-        <tr>
-          <td class="metric">Views de Anúncios</td>
-          <td>123.235</td>
-          <td>798.735</td>
-          <td class="delta-pos">↑ 488,1%</td>
-          <td><span class="badge-paid">💰 Pago</span></td>
-        </tr>
-        <tr>
-          <td class="metric">Visualizadores Únicos</td>
-          <td>64.216</td>
-          <td>341.012</td>
-          <td class="delta-pos">↑ 400%</td>
-          <td><span class="badge-paid">💰 Pago</span></td>
-        </tr>
-        <tr>
-          <td class="metric">Interações com Conteúdo</td>
-          <td>98</td>
-          <td>500</td>
-          <td class="delta-pos">↑ 334,8%</td>
-          <td><span class="badge-organic">🌱 Orgânico</span></td>
-        </tr>
-        <tr>
-          <td class="metric">Views de 3 Segundos</td>
-          <td>110</td>
-          <td>131</td>
-          <td class="delta-pos">↑ 19,1%</td>
-          <td><span class="badge-organic">🌱 Orgânico</span></td>
-        </tr>
-        <tr>
-          <td class="metric">Views de 1 Minuto</td>
-          <td>0</td>
-          <td>1</td>
-          <td class="delta-pos">—</td>
-          <td><span class="badge-organic">🌱 Orgânico</span></td>
-        </tr>
-        <tr>
-          <td class="metric">Stories Publicados</td>
-          <td>0</td>
-          <td>0</td>
-          <td class="delta-neg">—</td>
-          <td><span class="badge-organic">🌱 Orgânico</span></td>
-        </tr>
-        <tr style="background:#fefce8;">
-          <td class="metric">% Orgânico do Total</td>
-          <td>0,53%</td>
-          <td>0,32%</td>
-          <td class="delta-neg">↓ 0,21 p.p.</td>
-          <td><span class="badge-organic">🌱 Orgânico</span></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-
-  <!-- ═══════════════════════════════════════════ INSTAGRAM -->
-  <div class="section-label">
-    <div class="platform-icon ig">📸</div>
-    <div>
-      <h2>Instagram IBS Brasil</h2>
-      <p>Camada 3 — Aquisição e Receita · Fevereiro vs Março 2026</p>
+  <!-- Facebook Demographics -->
+  <div class="demo-card">
+    <div class="demo-platform-badge fb">📘 Facebook</div>
+    <h4>Seguidores: 28.405</h4>
+    <div class="gender-bar">
+      <div class="gb-women" style="width:63.4%"></div>
+      <div class="gb-men" style="width:36.6%"></div>
     </div>
-  </div>
-  <div class="divider"></div>
-
-  <!-- KPI Cards Instagram -->
-  <div class="kpi-grid">
-
-    <div class="kpi-card">
-      <div class="label">Visualizações Totais</div>
-      <div class="kpi-row">
-        <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">1,75M</div><div class="delta down">↓ 15%</div></div>
-        <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">2,37M</div><div class="delta up">↑ 19,8%</div></div>
-      </div>
+    <div class="gender-legend">
+      <div class="gl-item"><div class="gl-dot" style="background:#ec4899"></div> Mulheres 63,4%</div>
+      <div class="gl-item"><div class="gl-dot" style="background:#3b82f6"></div> Homens 36,6%</div>
     </div>
-
-    <div class="kpi-card" style="border-color:#bfdbfe;">
-      <div class="label">🌱 Views Orgânicas</div>
-      <div class="kpi-row">
-        <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">16.919</div><div class="delta down">↓ 88,5%</div></div>
-        <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">50.165</div><div class="delta up">↑ 34%</div></div>
-      </div>
+    <div style="margin-top:4px;font-size:12px;color:var(--gray-600)">Faixa dominante: <strong>25–34 anos</strong></div>
+    <div class="city-bar-wrap" style="margin-top:16px">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gray-400);margin-bottom:10px">Top Cidades</div>
+      <div class="city-bar-item"><span class="city-name">São Paulo, SP</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-pct">14,1%</span></div>
+      <div class="city-bar-item"><span class="city-name">Rio de Janeiro, RJ</span><div class="bar-track"><div class="bar-fill" style="width:39%"></div></div><span class="bar-pct">5,5%</span></div>
+      <div class="city-bar-item"><span class="city-name">Belo Horizonte, MG</span><div class="bar-track"><div class="bar-fill" style="width:12.8%"></div></div><span class="bar-pct">1,8%</span></div>
+      <div class="city-bar-item"><span class="city-name">Manaus, AM</span><div class="bar-track"><div class="bar-fill" style="width:12.8%"></div></div><span class="bar-pct">1,8%</span></div>
+      <div class="city-bar-item"><span class="city-name">Curitiba, PR</span><div class="bar-track"><div class="bar-fill" style="width:12.1%"></div></div><span class="bar-pct">1,7%</span></div>
+      <div class="city-bar-item"><span class="city-name">Dili, Timor-Leste</span><div class="bar-track"><div class="bar-fill" style="width:12.1%;background:#f59e0b"></div></div><span class="bar-pct" style="color:#d97706">1,7%</span></div>
+      <div class="city-bar-item"><span class="city-name">Porto Alegre, RS</span><div class="bar-track"><div class="bar-fill" style="width:11.3%"></div></div><span class="bar-pct">1,6%</span></div>
     </div>
-
-    <div class="kpi-card">
-      <div class="label">💰 Views de Anúncios</div>
-      <div class="kpi-row">
-        <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">1,74M</div><div class="delta down">↓ 9,3%</div></div>
-        <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">2,32M</div><div class="delta up">↑ 19,5%</div></div>
-      </div>
-    </div>
-
-    <div class="kpi-card">
-      <div class="label">Alcance Total</div>
-      <div class="kpi-row">
-        <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">384,6k</div><div class="delta up">↑ 9,1%</div></div>
-        <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">500,5k</div><div class="delta up">↑ 20,8%</div></div>
-      </div>
-    </div>
-
-    <div class="kpi-card">
-      <div class="label">Interações</div>
-      <div class="kpi-row">
-        <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">2.900</div><div class="delta down">↓ 37,5%</div></div>
-        <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">6.000</div><div class="delta up">↑ 64,6%</div></div>
-      </div>
-    </div>
-
-    <div class="kpi-card">
-      <div class="label">Taxa de Engajamento</div>
-      <div class="kpi-row">
-        <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">0,75%</div><div class="delta down">—</div></div>
-        <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">1,20%</div><div class="delta up">↑ 0,45 p.p.</div></div>
-      </div>
-    </div>
-
-    <div class="kpi-card">
-      <div class="label">Posts Publicados</div>
-      <div class="kpi-row">
-        <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">8</div><div class="delta neut">—</div></div>
-        <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">25</div><div class="delta up">↑ 212%</div></div>
-      </div>
-    </div>
-
-    <div class="kpi-card">
-      <div class="label">Stories Publicados</div>
-      <div class="kpi-row">
-        <div class="kpi-month feb"><span class="month-tag">FEV</span><div class="value">1</div><div class="delta neut">—</div></div>
-        <div class="kpi-month mar"><span class="month-tag">MAR</span><div class="value">6</div><div class="delta up">↑ 500%</div></div>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- Organic Banner Instagram -->
-  <div class="organic-banner">
-    <div class="icon">📈</div>
-    <div>
-      <h3>Participação Orgânica no Instagram</h3>
-      <p>Volume triplicou (8→25 posts) mas a média orgânica por post se manteve — sinal de que frequência não substitui distribuição</p>
-    </div>
-    <div class="organic-stats">
-      <div class="organic-stat">
-        <div class="os-val">0,96%</div>
-        <div class="os-label">Orgânico / Total FEV</div>
-      </div>
-      <div class="organic-stat">
-        <div class="os-val">2,11%</div>
-        <div class="os-label">Orgânico / Total MAR</div>
-      </div>
-      <div class="organic-stat">
-        <div class="os-val os-delta">~2.100</div>
-        <div class="os-label">Média views orgânicas/post</div>
+    <div style="margin-top:16px">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gray-400);margin-bottom:8px">Top Países</div>
+      <div class="country-chips">
+        <div class="country-chip">🇧🇷 Brasil <strong>86,8%</strong></div>
+        <div class="country-chip">🇺🇸 EUA <strong>2%</strong></div>
+        <div class="country-chip" style="border-color:#f59e0b;background:#fefce8">🇹🇱 Timor-Leste <strong style="color:#d97706">1,8%</strong></div>
+        <div class="country-chip">🇵🇹 Portugal <strong>1,4%</strong></div>
+        <div class="country-chip">🇵🇪 Peru <strong>0,7%</strong></div>
+        <div class="country-chip">🇦🇷 Argentina <strong>0,6%</strong></div>
       </div>
     </div>
   </div>
+</div>
 
-  <!-- Charts Instagram -->
-  <div class="charts-grid">
-    <div class="chart-card">
-      <h4>Visualizações: Orgânico vs Pago</h4>
-      <div class="chart-wrap"><canvas id="ig-views-chart"></canvas></div>
+<!-- Público Potencial -->
+<div class="table-card">
+  <h4>Público Potencial — Meta (Instagram + Facebook)</h4>
+  <table>
+    <thead><tr><th>Indicador</th><th>Instagram</th><th>Facebook</th></tr></thead>
+    <tbody>
+      <tr><td class="metric">Tamanho estimado</td><td>164,1M – 193,1M</td><td>164,1M – 193,1M</td></tr>
+      <tr><td class="metric">% Mulheres</td><td>56,9%</td><td>56,9%</td></tr>
+      <tr><td class="metric">Faixa dominante</td><td>35–44 anos</td><td>35–44 anos</td></tr>
+      <tr><td class="metric">País principal</td><td>Brasil 100%</td><td>Brasil 100%</td></tr>
+      <tr><td class="metric">Interesses top</td><td colspan="2">Cifras (entretenimento) · Luciano Huck · Fábio Teruel · Magazine Luiza · Mercado Livre · O Boticário</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Análise inline Público -->
+<div class="analysis-box aud-analysis">
+  <h4>👥 Análise — Público &amp; Demograficos</h4>
+  <div class="analysis-points">
+    <div class="analysis-point">
+      <div class="ap-icon pos">✅</div>
+      <div class="ap-text"><strong>Perfil alinhado ao público-alvo do planejamento.</strong> Mulheres de 25–34 anos, Brasil — coincide com o público primário definido no Planejamento 2026 (20–28 anos, Brasil). O Instagram tem concentração ainda mais feminina (70,4%) que o Facebook (63,4%).</div>
     </div>
-    <div class="chart-card">
-      <h4>Alcance & Interações (Fev × Mar)</h4>
-      <div class="chart-wrap"><canvas id="ig-engagement-chart"></canvas></div>
+    <div class="analysis-point">
+      <div class="ap-icon neu">💡</div>
+      <div class="ap-text"><strong>Concentração feminina de 70,4% no Instagram merece atenção.</strong> Se o público-alvo inclui homens, o conteúdo atual pode estar ressoando mais fortemente com um perfil específico. Vale analisar se o mix de temas equilibra os interesses dos dois gêneros.</div>
+    </div>
+    <div class="analysis-point">
+      <div class="ap-icon neu">🌍</div>
+      <div class="ap-text"><strong>Timor-Leste aparece no Facebook com 1,7% das cidades e 1,8% dos países.</strong> Dado incomum que pode refletir histórico de alunos de países lusófonos ou campanhas anteriores. Pode sinalizar um nicho de mercado internacional ainda não explorado estrategicamente.</div>
+    </div>
+    <div class="analysis-point">
+      <div class="ap-icon info">📊</div>
+      <div class="ap-text"><strong>Público potencial de 164–193M pessoas, mas com interesses de massa.</strong> Cifras, Luciano Huck, O Boticário — o perfil de interesse do público potencial não é educacional ou de carreira. Isso confirma que a conversão exige funil trabalhado, não apenas alcance.</div>
+    </div>
+    <div class="analysis-point">
+      <div class="ap-icon pos">📍</div>
+      <div class="ap-text"><strong>São Paulo como epicentro em ambas as plataformas.</strong> 14,8% no Instagram e 14,1% no Facebook — concentração consistente. Estratégias de conteúdo ou eventos geolocalizados em SP tendem a ter maior retorno proporcional.</div>
     </div>
   </div>
+</div>
 
-  <!-- Table Instagram -->
-  <div class="table-card">
-    <h4>Comparativo Detalhado — Instagram</h4>
-    <table>
-      <thead>
-        <tr>
-          <th>Métrica</th>
-          <th>Fevereiro 2026</th>
-          <th>Março 2026</th>
-          <th>Variação</th>
-          <th>Tipo</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="metric">Visualizações Totais</td>
-          <td>1.754.686</td>
-          <td>2.372.182</td>
-          <td class="delta-pos">↑ 19,8%</td>
-          <td><span class="badge-paid">💰 Pago</span></td>
-        </tr>
-        <tr style="background:#eff6ff;">
-          <td class="metric organic">Views Orgânicas</td>
-          <td>16.919</td>
-          <td>50.165</td>
-          <td class="delta-pos">↑ 196,5%</td>
-          <td><span class="badge-organic">🌱 Orgânico</span></td>
-        </tr>
-        <tr>
-          <td class="metric">Views de Anúncios</td>
-          <td>1.737.767</td>
-          <td>2.322.017</td>
-          <td class="delta-pos">↑ 19,5%</td>
-          <td><span class="badge-paid">💰 Pago</span></td>
-        </tr>
-        <tr>
-          <td class="metric">Alcance Total</td>
-          <td>384.600</td>
-          <td>500.500</td>
-          <td class="delta-pos">↑ 30,2%</td>
-          <td><span class="badge-paid">💰 Pago</span></td>
-        </tr>
-        <tr>
-          <td class="metric">Interações com Conteúdo</td>
-          <td>2.900</td>
-          <td>6.000</td>
-          <td class="delta-pos">↑ 106,9%</td>
-          <td><span class="badge-organic">🌱 Orgânico</span></td>
-        </tr>
-        <tr style="background:#eff6ff;">
-          <td class="metric organic">Taxa de Engajamento</td>
-          <td>0,75%</td>
-          <td>1,20%</td>
-          <td class="delta-pos">↑ 0,45 p.p.</td>
-          <td><span class="badge-organic">🌱 Orgânico</span></td>
-        </tr>
-        <tr>
-          <td class="metric">Posts Publicados</td>
-          <td>8</td>
-          <td>25</td>
-          <td class="delta-pos">↑ 212%</td>
-          <td><span class="badge-organic">🌱 Orgânico</span></td>
-        </tr>
-        <tr>
-          <td class="metric">Stories Publicados</td>
-          <td>1</td>
-          <td>6</td>
-          <td class="delta-pos">↑ 500%</td>
-          <td><span class="badge-organic">🌱 Orgânico</span></td>
-        </tr>
-        <tr>
-          <td class="metric">Média views orgânicas/post</td>
-          <td>~2.115</td>
-          <td>~2.007</td>
-          <td class="delta-neg">↓ 5,1%</td>
-          <td><span class="badge-organic">🌱 Orgânico</span></td>
-        </tr>
-        <tr style="background:#fefce8;">
-          <td class="metric">% Orgânico do Total</td>
-          <td>0,96%</td>
-          <td>2,11%</td>
-          <td class="delta-pos">↑ 1,15 p.p.</td>
-          <td><span class="badge-organic">🌱 Orgânico</span></td>
-        </tr>
-      </tbody>
-    </table>
+
+<!-- ══════════════════════════════════════════════════════ TOP POSTS -->
+<div class="section-label">
+  <div class="platform-icon ig">🏆</div>
+  <div><h2>Top 5 Posts — Instagram IBS Brasil</h2><p>Melhores publicações por visualizações em Fevereiro e Março 2026</p></div>
+</div>
+<div class="divider"></div>
+
+<div class="table-card" style="padding-bottom:28px">
+
+  <div class="top-posts-month-title">
+    <span class="month-pill mar">Março 2026</span><hr>
   </div>
-
-  <!-- Top Posts Instagram -->
-  <div class="table-card">
-    <h4>Top Conteúdos por Visualizações</h4>
-    <div class="posts-grid">
-      <!-- FEV -->
-      <div class="post-card">
-        <div class="post-month">FEV · 18/02</div>
-        <div class="post-title">Se você já tem pós-graduação ou MBA e...</div>
-        <div class="post-stats">
-          <span class="post-stat">👁 <strong>1,6k</strong></span>
-          <span class="post-stat">❤️ <strong>28</strong></span>
-          <span class="post-stat">💬 <strong>1</strong></span>
-          <span class="post-stat">🔗 <strong>3</strong></span>
+  <div class="posts-grid">
+    <div class="post-card">
+      <div class="post-thumb" style="background:linear-gradient(135deg,#1e3a5f,#2557a7)"><span class="thumb-icon">🎓</span><span class="type-badge">Carrossel</span><span class="rank-badge">1º</span></div>
+      <div class="post-body">
+        <div class="post-date">26 de março · 12h00</div>
+        <div class="post-title">Toda conquista acadêmica carrega mais do que um momento. Ela representa percurso, dedicação e tudo o que foi construído...</div>
+        <div class="post-kpis">
+          <div class="post-kpi"><div class="pk-val">3.500</div><div class="pk-label">👁 Views</div></div>
+          <div class="post-kpi"><div class="pk-val">1.500</div><div class="pk-label">📡 Alcance</div></div>
+          <div class="post-kpi"><div class="pk-val">77</div><div class="pk-label">⚡ Interações</div></div>
+          <div class="post-kpi"><div class="pk-val">67,9%</div><div class="pk-label">👩 Mulheres</div></div>
         </div>
       </div>
-      <div class="post-card">
-        <div class="post-month">FEV · 06/02</div>
-        <div class="post-title">Certificação internacional + imers...</div>
-        <div class="post-stats">
-          <span class="post-stat">👁 <strong>1,1k</strong></span>
-          <span class="post-stat">❤️ <strong>30</strong></span>
-          <span class="post-stat">💬 <strong>0</strong></span>
-          <span class="post-stat">🔗 <strong>8</strong></span>
+      <div class="post-interactions"><span class="pi-chip">❤️ <strong>72</strong></span><span class="pi-chip">💬 <strong>4</strong></span><span class="pi-chip">🔗 <strong>1</strong></span><span class="pi-chip">🔖 <strong>0</strong></span></div>
+    </div>
+    <div class="post-card">
+      <div class="post-thumb" style="background:linear-gradient(135deg,#065f46,#059669)"><span class="thumb-icon">🌎</span><span class="type-badge">Carrossel</span><span class="rank-badge">2º</span></div>
+      <div class="post-body">
+        <div class="post-date">19 de março · 12h00</div>
+        <div class="post-title">A formação internacional não acontece apenas em sala de aula. Ela também se constrói nas conversas, nos encontros...</div>
+        <div class="post-kpis">
+          <div class="post-kpi"><div class="pk-val">3.100</div><div class="pk-label">👁 Views</div></div>
+          <div class="post-kpi"><div class="pk-val">1.800</div><div class="pk-label">📡 Alcance</div></div>
+          <div class="post-kpi"><div class="pk-val">53</div><div class="pk-label">⚡ Interações</div></div>
+          <div class="post-kpi"><div class="pk-val">63%</div><div class="pk-label">👩 Mulheres</div></div>
         </div>
       </div>
-      <div class="post-card">
-        <div class="post-month">FEV · 05/02</div>
-        <div class="post-title">O LinkedIn funciona melhor quando você...</div>
-        <div class="post-stats">
-          <span class="post-stat">👁 <strong>1,0k</strong></span>
-          <span class="post-stat">❤️ <strong>32</strong></span>
-          <span class="post-stat">💬 <strong>1</strong></span>
-          <span class="post-stat">🔗 <strong>5</strong></span>
+      <div class="post-interactions"><span class="pi-chip">❤️ <strong>50</strong></span><span class="pi-chip">💬 <strong>0</strong></span><span class="pi-chip">🔗 <strong>3</strong></span><span class="pi-chip">🔖 <strong>0</strong></span></div>
+    </div>
+    <div class="post-card">
+      <div class="post-thumb" style="background:linear-gradient(135deg,#7c2d12,#ea580c)"><span class="thumb-icon">📸</span><span class="type-badge">Post</span><span class="rank-badge">3º</span></div>
+      <div class="post-body">
+        <div class="post-date">12 de março · 18h00</div>
+        <div class="post-title">#TBT da turma de 2024. Da sala de aula aos encontros fora do campus, a experiência vai além do conteúdo...</div>
+        <div class="post-kpis">
+          <div class="post-kpi"><div class="pk-val">3.100</div><div class="pk-label">👁 Views</div></div>
+          <div class="post-kpi"><div class="pk-val">1.300</div><div class="pk-label">📡 Alcance</div></div>
+          <div class="post-kpi"><div class="pk-val">34</div><div class="pk-label">⚡ Interações</div></div>
+          <div class="post-kpi"><div class="pk-val">63,6%</div><div class="pk-label">👩 Mulheres</div></div>
         </div>
       </div>
-      <!-- MAR -->
-      <div class="post-card" style="border-color:#bfdbfe;">
-        <div class="post-month" style="color:#1d4ed8;">MAR · 26/03</div>
-        <div class="post-title">Toda conquista acadêmica carrega...</div>
-        <div class="post-stats">
-          <span class="post-stat">👁 <strong>3,5k</strong></span>
-          <span class="post-stat">❤️ <strong>72</strong></span>
-          <span class="post-stat">💬 <strong>4</strong></span>
-          <span class="post-stat">🔗 <strong>1</strong></span>
+      <div class="post-interactions"><span class="pi-chip">❤️ <strong>29</strong></span><span class="pi-chip">💬 <strong>2</strong></span><span class="pi-chip">🔗 <strong>2</strong></span><span class="pi-chip">🔖 <strong>1</strong></span></div>
+    </div>
+    <div class="post-card">
+      <div class="post-thumb" style="background:linear-gradient(135deg,#1e1b4b,#4338ca)"><span class="thumb-icon">👨‍💼</span><span class="type-badge">Carrossel</span><span class="rank-badge">4º</span></div>
+      <div class="post-body">
+        <div class="post-date">16 de março · 20h00</div>
+        <div class="post-title">O Prof. Ricardo Britto atua na área de Negócios Internacionais e coordena o Programa de Bolsas de Estudos da IBS Americas...</div>
+        <div class="post-kpis">
+          <div class="post-kpi"><div class="pk-val">2.600</div><div class="pk-label">👁 Views</div></div>
+          <div class="post-kpi"><div class="pk-val">1.400</div><div class="pk-label">📡 Alcance</div></div>
+          <div class="post-kpi"><div class="pk-val">81</div><div class="pk-label">⚡ Interações</div></div>
+          <div class="post-kpi"><div class="pk-val">61,3%</div><div class="pk-label">👩 Mulheres</div></div>
         </div>
       </div>
-      <div class="post-card" style="border-color:#bfdbfe;">
-        <div class="post-month" style="color:#1d4ed8;">MAR · 19/03</div>
-        <div class="post-title">A formação internacional não...</div>
-        <div class="post-stats">
-          <span class="post-stat">👁 <strong>3,1k</strong></span>
-          <span class="post-stat">❤️ <strong>50</strong></span>
-          <span class="post-stat">💬 <strong>0</strong></span>
-          <span class="post-stat">🔗 <strong>3</strong></span>
+      <div class="post-interactions"><span class="pi-chip">❤️ <strong>65</strong></span><span class="pi-chip">💬 <strong>0</strong></span><span class="pi-chip">🔗 <strong>5</strong></span><span class="pi-chip">🔖 <strong>11</strong></span></div>
+    </div>
+    <div class="post-card">
+      <div class="post-thumb" style="background:linear-gradient(135deg,#164e63,#0891b2)"><span class="thumb-icon">🏫</span><span class="type-badge">Post</span><span class="rank-badge">5º</span></div>
+      <div class="post-body">
+        <div class="post-date">27 de março · 12h00</div>
+        <div class="post-title">As inscrições para as turmas de julho de 2027 na Florida Atlantic University estão em fase final...</div>
+        <div class="post-kpis">
+          <div class="post-kpi"><div class="pk-val">2.000</div><div class="pk-label">👁 Views</div></div>
+          <div class="post-kpi"><div class="pk-val">1.200</div><div class="pk-label">📡 Alcance</div></div>
+          <div class="post-kpi"><div class="pk-val">25</div><div class="pk-label">⚡ Interações</div></div>
+          <div class="post-kpi"><div class="pk-val">69,6%</div><div class="pk-label">👩 Mulheres</div></div>
         </div>
       </div>
-      <div class="post-card" style="border-color:#bfdbfe;">
-        <div class="post-month" style="color:#1d4ed8;">MAR · 16/03</div>
-        <div class="post-title">O Prof. Ricardo Britto atua na área de...</div>
-        <div class="post-stats">
-          <span class="post-stat">👁 <strong>2,6k</strong></span>
-          <span class="post-stat">❤️ <strong>65</strong></span>
-          <span class="post-stat">💬 <strong>0</strong></span>
-          <span class="post-stat">🔗 <strong>5</strong></span>
-        </div>
-      </div>
+      <div class="post-interactions"><span class="pi-chip">❤️ <strong>13</strong></span><span class="pi-chip">💬 <strong>2</strong></span><span class="pi-chip">🔗 <strong>4</strong></span><span class="pi-chip">🔖 <strong>6</strong></span></div>
     </div>
   </div>
 
-
-  <!-- ═══════════════════════════════════════════ INSIGHTS -->
-  <div class="section-label" style="margin-top:48px;">
-    <div class="platform-icon" style="background:#6366f1;">💡</div>
-    <div>
-      <h2>Principais Insights &amp; Análise</h2>
-      <p>Leitura estratégica dos dados consolidados</p>
+  <div class="top-posts-month-title">
+    <span class="month-pill feb">Fevereiro 2026</span><hr>
+  </div>
+  <div class="posts-grid">
+    <div class="post-card">
+      <div class="post-thumb" style="background:linear-gradient(135deg,#1c1917,#44403c)"><span class="thumb-icon">🎬</span><span class="type-badge">Reel</span><span class="rank-badge">1º</span></div>
+      <div class="post-body">
+        <div class="post-date">18 de fevereiro · 11h13</div>
+        <div class="post-title">Se você já tem pós-graduação ou MBA e precisa conduzir projetos cada vez mais complexos, esta imersão de 3 semanas...</div>
+        <div class="post-kpis">
+          <div class="post-kpi"><div class="pk-val">1.600</div><div class="pk-label">👁 Views</div></div>
+          <div class="post-kpi"><div class="pk-val">1.200</div><div class="pk-label">📡 Alcance</div></div>
+          <div class="post-kpi"><div class="pk-val">40</div><div class="pk-label">⚡ Interações</div></div>
+          <div class="post-kpi"><div class="pk-val">6s</div><div class="pk-label">⏱ T. médio</div></div>
+        </div>
+      </div>
+      <div class="post-interactions"><span class="pi-chip">❤️ <strong>28</strong></span><span class="pi-chip">💬 <strong>1</strong></span><span class="pi-chip">🔗 <strong>3</strong></span><span class="pi-chip">🔖 <strong>6</strong></span></div>
+      <div class="post-watch">⏱ Tempo total: 2h 12min</div>
+    </div>
+    <div class="post-card">
+      <div class="post-thumb" style="background:linear-gradient(135deg,#14532d,#16a34a)"><span class="thumb-icon">🎬</span><span class="type-badge">Reel</span><span class="rank-badge">2º</span></div>
+      <div class="post-body">
+        <div class="post-date">6 de fevereiro · 12h01</div>
+        <div class="post-title">Certificação internacional + imersão na Califórnia: uma combinação que pesa no currículo e abre conversas no mercado...</div>
+        <div class="post-kpis">
+          <div class="post-kpi"><div class="pk-val">1.100</div><div class="pk-label">👁 Views</div></div>
+          <div class="post-kpi"><div class="pk-val">798</div><div class="pk-label">📡 Alcance</div></div>
+          <div class="post-kpi"><div class="pk-val">42</div><div class="pk-label">⚡ Interações</div></div>
+          <div class="post-kpi"><div class="pk-val">6s</div><div class="pk-label">⏱ T. médio</div></div>
+        </div>
+      </div>
+      <div class="post-interactions"><span class="pi-chip">❤️ <strong>30</strong></span><span class="pi-chip">💬 <strong>0</strong></span><span class="pi-chip">🔗 <strong>8</strong></span><span class="pi-chip">🔖 <strong>3</strong></span></div>
+      <div class="post-watch">⏱ Tempo total: 1h 15min</div>
+    </div>
+    <div class="post-card">
+      <div class="post-thumb" style="background:linear-gradient(135deg,#312e81,#6d28d9)"><span class="thumb-icon">🎬</span><span class="type-badge">Reel</span><span class="rank-badge">3º</span></div>
+      <div class="post-body">
+        <div class="post-date">11 de fevereiro · 10h24</div>
+        <div class="post-title">IA não precisa ser "moda". O valor está em reduzir ruído e aumentar clareza. Na prática, ela pode ajudar...</div>
+        <div class="post-kpis">
+          <div class="post-kpi"><div class="pk-val">1.000</div><div class="pk-label">👁 Views</div></div>
+          <div class="post-kpi"><div class="pk-val">936</div><div class="pk-label">📡 Alcance</div></div>
+          <div class="post-kpi"><div class="pk-val">19</div><div class="pk-label">⚡ Interações</div></div>
+          <div class="post-kpi"><div class="pk-val">4s</div><div class="pk-label">⏱ T. médio</div></div>
+        </div>
+      </div>
+      <div class="post-interactions"><span class="pi-chip">❤️ <strong>15</strong></span><span class="pi-chip">💬 <strong>1</strong></span><span class="pi-chip">🔗 <strong>2</strong></span><span class="pi-chip">🔖 <strong>1</strong></span></div>
+      <div class="post-watch">⏱ Tempo total: 1h 2min</div>
+    </div>
+    <div class="post-card">
+      <div class="post-thumb" style="background:linear-gradient(135deg,#0c4a6e,#0284c7)"><span class="thumb-icon">🎬</span><span class="type-badge">Reel</span><span class="rank-badge">4º</span></div>
+      <div class="post-body">
+        <div class="post-date">5 de fevereiro · 13h25</div>
+        <div class="post-title">O LinkedIn funciona melhor quando você trata como um canal de precisão, não de volume. Um caminho consistente...</div>
+        <div class="post-kpis">
+          <div class="post-kpi"><div class="pk-val">1.000</div><div class="pk-label">👁 Views</div></div>
+          <div class="post-kpi"><div class="pk-val">825</div><div class="pk-label">📡 Alcance</div></div>
+          <div class="post-kpi"><div class="pk-val">48</div><div class="pk-label">⚡ Interações</div></div>
+          <div class="post-kpi"><div class="pk-val">7s</div><div class="pk-label">⏱ T. médio</div></div>
+        </div>
+      </div>
+      <div class="post-interactions"><span class="pi-chip">❤️ <strong>32</strong></span><span class="pi-chip">💬 <strong>1</strong></span><span class="pi-chip">🔗 <strong>5</strong></span><span class="pi-chip">🔖 <strong>10</strong></span></div>
+      <div class="post-watch">⏱ Tempo total: 1h 40min</div>
+    </div>
+    <div class="post-card">
+      <div class="post-thumb" style="background:linear-gradient(135deg,#4a1942,#a21caf)"><span class="thumb-icon">🎬</span><span class="type-badge">Reel</span><span class="rank-badge">5º</span></div>
+      <div class="post-body">
+        <div class="post-date">24 de fevereiro · 18h29</div>
+        <div class="post-title">O modelo educacional baseado em "decorar respostas" perdeu centralidade. Na era da IA, formular boas perguntas...</div>
+        <div class="post-kpis">
+          <div class="post-kpi"><div class="pk-val">1.000</div><div class="pk-label">👁 Views</div></div>
+          <div class="post-kpi"><div class="pk-val">832</div><div class="pk-label">📡 Alcance</div></div>
+          <div class="post-kpi"><div class="pk-val">33</div><div class="pk-label">⚡ Interações</div></div>
+          <div class="post-kpi"><div class="pk-val">7s</div><div class="pk-label">⏱ T. médio</div></div>
+        </div>
+      </div>
+      <div class="post-interactions"><span class="pi-chip">❤️ <strong>31</strong></span><span class="pi-chip">💬 <strong>0</strong></span><span class="pi-chip">🔗 <strong>0</strong></span><span class="pi-chip">🔖 <strong>1</strong></span></div>
+      <div class="post-watch">⏱ Tempo total: 1h 31min</div>
     </div>
   </div>
-  <div class="divider"></div>
+</div>
 
-  <div class="insights-grid">
-
-    <div class="insight-card alert">
-      <div class="i-icon">⚠️</div>
-      <h4>Dependência crítica de mídia paga</h4>
-      <p>Menos de 2,5% das visualizações em ambas as plataformas são orgânicas. A conta não opera como ativo autônomo ainda — crescer sem anúncios ativos resultaria em queda drástica de alcance.</p>
+<!-- Análise inline Top Posts -->
+<div class="analysis-box posts-analysis">
+  <h4>🏆 Análise — Top Posts Fev × Mar</h4>
+  <div class="analysis-points">
+    <div class="analysis-point">
+      <div class="ap-icon pos">📈</div>
+      <div class="ap-text"><strong>Prova social domina o top de março.</strong> Os 4 melhores posts de março são fotos de turmas, alunos em experiências internacionais e o Prof. Ricardo Britto. Em fevereiro, os tops eram Reels educacionais/autoridade. A mudança de formato e tema coincide com o aumento da taxa de engajamento.</div>
     </div>
-
-    <div class="insight-card positive">
-      <div class="i-icon">📈</div>
-      <h4>Taxa de engajamento melhorou no Instagram</h4>
-      <p>De 0,75% para 1,20% sobre o alcance total. Mesmo com volume de conteúdo muito maior, a relevância por post se manteve — sinal positivo de qualidade editorial em março.</p>
+    <div class="analysis-point">
+      <div class="ap-icon neu">💡</div>
+      <div class="ap-text"><strong>Salvamentos: indicador de intenção de compra.</strong> O post do Prof. Ricardo Britto teve <strong>11 salvamentos</strong> — maior número do período. Salvamentos indicam que o usuário quer revisitar o conteúdo, o que sinaliza alto interesse e intenção de pesquisa sobre o programa.</div>
     </div>
-
-    <div class="insight-card warning">
-      <div class="i-icon">🔄</div>
-      <h4>Crescimento orgânico inflado pelo volume</h4>
-      <p>No Instagram, o salto de +196,5% em views orgânicas coincide com publicação 3x maior (8 → 25 posts). A média por post caiu levemente (~2.115 → ~2.007), indicando que frequência não amplificou distribuição.</p>
+    <div class="analysis-point">
+      <div class="ap-icon info">📅</div>
+      <div class="ap-text"><strong>Quinta-feira ao meio-dia é o horário dominante em março.</strong> 3 dos 5 top posts foram publicados às quintas, 12h. Em fevereiro, o padrão era menos claro. Vale confirmar esse horário como janela estratégica de publicação para abril.</div>
     </div>
-
-    <div class="insight-card">
-      <div class="i-icon">🏆</div>
-      <h4>Prova social performa melhor</h4>
-      <p>Em março, os top posts foram fotos de turmas, depoimentos e #TBT de alunos. Em fevereiro, conteúdo educacional genérico (IA, LinkedIn) liderava. O público responde mais a pessoas reais do que a conceitos.</p>
+    <div class="analysis-point">
+      <div class="ap-icon neg">⚠️</div>
+      <div class="ap-text"><strong>Fevereiro: Reels com baixo tempo de visualização.</strong> Tempo médio de 4–7 segundos em vídeos de 27–59 segundos representa retenção de apenas 7–25%. O conteúdo não está segurando o espectador — os primeiros 3 segundos precisam ser mais impactantes.</div>
     </div>
-
-    <div class="insight-card warning">
-      <div class="i-icon">📖</div>
-      <h4>Stories muito abaixo do potencial</h4>
-      <p>1 story em fevereiro, 6 em março. Stories têm distribuição privilegiada para seguidores ativos e são gratuitos. É o canal orgânico de menor custo disponível e ainda está subutilizado.</p>
-    </div>
-
-    <div class="insight-card positive">
-      <div class="i-icon">🎬</div>
-      <h4>Reels com melhor distribuição orgânica</h4>
-      <p>No Facebook: Reels passaram de 10.270 → 54.460 views (+430%). No Instagram, o padrão de posts em vídeo lidera os tops. O formato Reels é o principal motor de alcance orgânico gratuito disponível.</p>
-    </div>
-
   </div>
+</div>
 
-  <!-- ═══════════════════════════════════════════ ESTRATÉGIA -->
-  <div class="strategy-box">
-    <h3>🎯 Alinhamento com o Planejamento Estratégico IBS 2026</h3>
-    <ul class="strategy-list">
-      <li>
-        <span class="bullet">1</span>
-        <span>O Instagram Brasil ocupa a <strong>Camada 3 — Aquisição e Receita</strong> no plano. Com 97-99% do alcance vindo de anúncios, o canal ainda não funciona como ativo orgânico estratégico. A prioridade para os próximos meses deve ser construir consistência de distribuição orgânica antes de ampliar volume de postagens.</span>
-      </li>
-      <li>
-        <span class="bullet">2</span>
-        <span>O plano define como limitação estrutural a <strong>dispersão de esforço em um time enxuto</strong>. Triplicar publicações (8 → 25 posts) sem ganho proporcional de alcance orgânico por post sugere que mais volume não é a resposta — papéis mais claros por formato sim.</span>
-      </li>
-      <li>
-        <span class="bullet">3</span>
-        <span>Conteúdo de <strong>prova social</strong> (turmas, depoimentos, Prof. Ricardo Britto) performa consistentemente acima da média — alinhado ao posicionamento de "reputação sobre branding inflado" definido no planejamento.</span>
-      </li>
-      <li>
-        <span class="bullet">4</span>
-        <span><strong>Stories zerados no Facebook</strong> e quase zerados no Instagram representam oportunidade imediata de alcance orgânico gratuito — especialmente relevante dado o contexto de redução de verba de mídia paga citado no plano.</span>
-      </li>
-    </ul>
+
+<!-- ══════════════════════════════════════════════════════ INSIGHTS -->
+<div class="section-label" style="margin-top:48px">
+  <div class="platform-icon ins">💡</div>
+  <div><h2>Principais Insights</h2><p>Síntese consolidada dos dados de fevereiro e março de 2026</p></div>
+</div>
+<div class="divider"></div>
+
+<div class="insights-grid">
+  <div class="insight-card alert">
+    <div class="i-icon">⚠️</div>
+    <h4>Dependência crítica de mídia paga</h4>
+    <p>Menos de 2,5% das views no Instagram e menos de 0,5% no Facebook são orgânicas. A presença digital da IBS Brasil ainda não opera como ativo autônomo — qualquer redução de investimento causaria queda imediata e expressiva de alcance.</p>
   </div>
+  <div class="insight-card positive">
+    <div class="i-icon">🔗</div>
+    <h4>Cliques no link: conexão real com o funil</h4>
+    <p>O Instagram registrou 11.300 cliques no link em março (+101,8%). Esse é o KPI que conecta social media ao pipeline de vendas. O crescimento indica que o investimento em anúncios está gerando intenção real de explorar os programas.</p>
+  </div>
+  <div class="insight-card positive">
+    <div class="i-icon">📈</div>
+    <h4>Taxa de engajamento melhorou no Instagram</h4>
+    <p>De 0,75% para 1,20% sobre o alcance total — mesmo com triplicação do volume. Indica que a qualidade do conteúdo em março foi superior à de fevereiro, e que a audiência está mais receptiva ao tipo de conteúdo publicado.</p>
+  </div>
+  <div class="insight-card">
+    <div class="i-icon">🎓</div>
+    <h4>Prova social supera conteúdo educacional</h4>
+    <p>Os melhores posts de março são fotos de turmas, conquistas de alunos e o Prof. Ricardo Britto. Em fevereiro, os tops eram Reels genéricos sobre IA e LinkedIn. O público responde mais a pessoas reais e experiências concretas do que a conteúdo de autoridade abstrata.</p>
+  </div>
+  <div class="insight-card warning">
+    <div class="i-icon">🔄</div>
+    <h4>Volume não amplifica distribuição orgânica</h4>
+    <p>Triplicar posts (8→25) manteve a média orgânica por post estável (~2.100 views). Mais frequência sem estratégia de formato ou distribuição não gera mais alcance — o investimento de tempo precisa ser direcionado para os formatos certos.</p>
+  </div>
+  <div class="insight-card warning">
+    <div class="i-icon">📖</div>
+    <h4>Stories: oportunidade orgânica desperdiçada</h4>
+    <p>Zero stories no Facebook, apenas 1 em fevereiro e 6 em março no Instagram. Stories têm distribuição gratuita para seguidores ativos e alta taxa de visualização. Para uma base de 40k+ seguidores, esse canal deveria ser diário e está sendo subutilizado.</p>
+  </div>
+  <div class="insight-card positive">
+    <div class="i-icon">👥</div>
+    <h4>Crescimento de seguidores: momento favorável</h4>
+    <p>Instagram: 881 → 1.600 novos seguidores (+81,6%). Facebook: 16 → 64 (+300%). Março foi um mês de captação expressiva de base. Cada seguidor conquistado reduz o custo futuro de comunicação — é um ativo de longo prazo.</p>
+  </div>
+  <div class="insight-card">
+    <div class="i-icon">⏱️</div>
+    <h4>Retenção de Reels abaixo do ideal</h4>
+    <p>Tempo médio de visualização de 4–7 segundos em Reels de 27–59 segundos representa retenção de 7–25%. Para o algoritmo distribuir organicamente, o conteúdo precisa prender nos primeiros 3 segundos. Essa é a principal alavanca orgânica não explorada.</p>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════ ALINHAMENTO ESTRATÉGICO -->
+<div class="section-label" style="margin-top:48px">
+  <div class="platform-icon strat">🎯</div>
+  <div><h2>Alinhamento com o Planejamento IBS 2026</h2><p>Principais oportunidades identificadas a partir dos dados de Fev × Mar</p></div>
+</div>
+<div class="divider"></div>
+
+<div class="strategy-box">
+  <h3>Contexto Estratégico</h3>
+  <ul class="strategy-list">
+    <li><span class="bullet">→</span><span>O Planejamento IBS 2026 posiciona o Instagram Brasil como <strong>Camada 3 — Aquisição e Receita</strong>, com papel de gerar demanda qualificada para formação de turmas. Os dados de fevereiro e março mostram que a conta ainda opera majoritariamente como veículo de anúncios, não como ativo orgânico estratégico.</span></li>
+    <li><span class="bullet">→</span><span>O plano identifica como limitação estrutural a <strong>dispersão de esforço em um time enxuto</strong> e a <strong>ausência de papéis claros por canal</strong>. Triplicar posts sem ganho proporcional de alcance orgânico confirma esse diagnóstico: mais volume sem estratégia de formato amplia o desperdício.</span></li>
+    <li><span class="bullet">→</span><span>O crescimento de +101,8% em cliques no link no Instagram alinha-se diretamente com o objetivo do plano de <strong>transformar demanda em turmas previsíveis</strong> — é o principal ponto de contato entre social media e o funil comercial no período.</span></li>
+  </ul>
+</div>
+
+<div class="strategy-box" style="background:linear-gradient(135deg,#064e3b,#065f46);margin-top:0">
+  <h3>🚀 Principais Oportunidades para Abril em diante</h3>
+  <div class="opp-grid">
+    <div class="opp-card">
+      <div class="opp-tag">Orgânico · Alta prioridade</div>
+      <h4>Estruturar Stories diários</h4>
+      <p>Com 40k+ seguidores no Instagram e zero Stories no Facebook, ativar esse formato representa o maior ganho orgânico imediato disponível — custo zero, distribuição garantida para base ativa.</p>
+    </div>
+    <div class="opp-card">
+      <div class="opp-tag">Conteúdo · Alta prioridade</div>
+      <h4>Ampliar prova social como pilar editorial</h4>
+      <p>Os dados de março provam: fotos de turmas, depoimentos e o Prof. Ricardo Britto superam conteúdo educacional genérico. Criar um calendário mensal com esse tipo de conteúdo pode aumentar o engajamento orgânico sem custo adicional.</p>
+    </div>
+    <div class="opp-card">
+      <div class="opp-tag">Reels · Alta prioridade</div>
+      <h4>Melhorar retenção nos primeiros 3 segundos</h4>
+      <p>Tempo médio de 4–7s indica abandono precoce. Reels com maior retenção recebem mais distribuição orgânica do algoritmo. Um ganho de retenção de 10% pode dobrar o alcance orgânico sem aumentar investimento.</p>
+    </div>
+    <div class="opp-card">
+      <div class="opp-tag">Funil · Média prioridade</div>
+      <h4>Otimizar a jornada pós-clique no link</h4>
+      <p>Com 11.300 cliques no link em março no Instagram, a pergunta agora é: o que acontece depois do clique? Alinhar o destino do link (landing page, WhatsApp, formulário) ao estágio do funil pode aumentar a conversão sem ampliar o investimento em mídia.</p>
+    </div>
+    <div class="opp-card">
+      <div class="opp-tag">Público · Média prioridade</div>
+      <h4>Investigar oportunidade em Timor-Leste</h4>
+      <p>A presença de Dili (Timor-Leste) entre as top cidades do Facebook e 1,8% dos seguidores por país é um dado incomum. Pode sinalizar um nicho de mercado lusófono com interesse real em programas internacionais — vale investigar e testar conteúdo direcionado.</p>
+    </div>
+    <div class="opp-card">
+      <div class="opp-tag">Base · Longo prazo</div>
+      <h4>Capitalizar o momento de crescimento de seguidores</h4>
+      <p>Março registrou +1.600 novos seguidores no Instagram (+81,6%). Implementar uma sequência de conteúdo de boas-vindas e nutrição para novos seguidores pode converter esse crescimento em leads qualificados com menor dependência de mídia paga.</p>
+    </div>
+  </div>
+</div>
 
 </main>
 
@@ -968,36 +1037,25 @@
   Gerado em abril de 2026 · Dados extraídos do Meta Business Suite
 </footer>
 
-<!-- ═══════════════════════════════════════════ CHARTS JS -->
+<!-- ══════════════════════════════════════════════════════ CHARTS -->
 <script>
-  const febColor   = '#64748b';
-  const marColor   = '#2557a7';
+  Chart.defaults.font.family = "'Segoe UI', system-ui, sans-serif";
+  Chart.defaults.font.size = 12;
+  Chart.defaults.color = '#64748b';
+
   const organicCol = '#3b82f6';
   const paidCol    = '#cbd5e1';
+  const febColor   = '#64748b';
+  const marColor   = '#2557a7';
 
-  // Defaults
-  Chart.defaults.font.family = "'Segoe UI', system-ui, sans-serif";
-  Chart.defaults.font.size   = 12;
-  Chart.defaults.color       = '#64748b';
-
-  // ── FB Views Orgânico vs Pago ──
+  // FB Views
   new Chart(document.getElementById('fb-views-chart'), {
     type: 'bar',
     data: {
       labels: ['Fevereiro', 'Março'],
       datasets: [
-        {
-          label: '🌱 Orgânico',
-          data: [658, 2535],
-          backgroundColor: organicCol,
-          borderRadius: 6,
-        },
-        {
-          label: '💰 Pago',
-          data: [123235, 798735],
-          backgroundColor: paidCol,
-          borderRadius: 6,
-        }
+        { label: '🌱 Orgânico', data: [658, 2535], backgroundColor: organicCol, borderRadius: 6 },
+        { label: '💰 Pago',     data: [123235, 798735], backgroundColor: paidCol, borderRadius: 6 }
       ]
     },
     options: {
@@ -1010,24 +1068,14 @@
     }
   });
 
-  // ── FB Format Views ──
+  // FB Format
   new Chart(document.getElementById('fb-format-chart'), {
     type: 'bar',
     data: {
       labels: ['Links', 'Outros', 'Reels', 'Várias fotos', 'Foto'],
       datasets: [
-        {
-          label: 'Fevereiro',
-          data: [80946, 32349, 10270, 215, 113],
-          backgroundColor: febColor,
-          borderRadius: 4,
-        },
-        {
-          label: 'Março',
-          data: [446904, 298324, 54460, 1129, 453],
-          backgroundColor: marColor,
-          borderRadius: 4,
-        }
+        { label: 'Fevereiro', data: [80946, 32349, 10270, 215, 113], backgroundColor: febColor, borderRadius: 4 },
+        { label: 'Março',     data: [446904, 298324, 54460, 1129, 453], backgroundColor: marColor, borderRadius: 4 }
       ]
     },
     options: {
@@ -1040,24 +1088,14 @@
     }
   });
 
-  // ── IG Views Orgânico vs Pago ──
+  // IG Views
   new Chart(document.getElementById('ig-views-chart'), {
     type: 'bar',
     data: {
       labels: ['Fevereiro', 'Março'],
       datasets: [
-        {
-          label: '🌱 Orgânico',
-          data: [16919, 50165],
-          backgroundColor: organicCol,
-          borderRadius: 6,
-        },
-        {
-          label: '💰 Pago',
-          data: [1737767, 2322017],
-          backgroundColor: paidCol,
-          borderRadius: 6,
-        }
+        { label: '🌱 Orgânico', data: [16919, 50165], backgroundColor: organicCol, borderRadius: 6 },
+        { label: '💰 Pago',     data: [1737767, 2322017], backgroundColor: paidCol, borderRadius: 6 }
       ]
     },
     options: {
@@ -1070,26 +1108,14 @@
     }
   });
 
-  // ── IG Engajamento ──
-  new Chart(document.getElementById('ig-engagement-chart'), {
+  // IG Funnel KPIs
+  new Chart(document.getElementById('ig-funnel-chart'), {
     type: 'bar',
     data: {
-      labels: ['Alcance', 'Interações', 'Posts', 'Stories'],
+      labels: ['Cliques no Link', 'Visitas ao Perfil', 'Novos Seguidores', 'Interações'],
       datasets: [
-        {
-          label: 'Fevereiro',
-          data: [384600, 2900, 8, 1],
-          backgroundColor: febColor,
-          borderRadius: 4,
-          yAxisID: 'y',
-        },
-        {
-          label: 'Março',
-          data: [500500, 6000, 25, 6],
-          backgroundColor: marColor,
-          borderRadius: 4,
-          yAxisID: 'y',
-        }
+        { label: 'Fevereiro', data: [5600, 3800, 881, 2900], backgroundColor: febColor, borderRadius: 4 },
+        { label: 'Março',     data: [11300, 5900, 1600, 6000], backgroundColor: marColor, borderRadius: 4 }
       ]
     },
     options: {
@@ -1102,6 +1128,5 @@
     }
   });
 </script>
-
 </body>
 </html>
